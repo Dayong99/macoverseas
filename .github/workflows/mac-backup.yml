@@ -1,0 +1,146 @@
+name: MacOverseas Backup
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+
+permissions:
+  contents: write
+
+concurrency: macoverseas-backup
+
+env:
+  UP: yushu-ing/MacOverseas
+
+jobs:
+  source:
+    if: github.repository == 'Dayong99/macoverseas' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Save old main and merge upstream safely
+        shell: bash
+        run: |
+          set -euo pipefail
+          old=$(git rev-parse HEAD)
+          git push origin "$old:refs/tags/saved-main-$old"
+
+          git fetch --no-tags "https://github.com/$UP.git" refs/heads/main
+          new=$(git rev-parse FETCH_HEAD)
+
+          if git rev-parse --verify -q refs/remotes/origin/backup-upstream-main; then
+            base=$(git rev-parse refs/remotes/origin/backup-upstream-main)
+          else
+            first=$(git log --first-parent --diff-filter=A -1 --format=%H -- .github/workflows/mac-backup.yml)
+            test -n "$first"
+            base=$(git rev-parse "$first^")
+          fi
+
+          git merge-base --is-ancestor "$base" "$new" || {
+            echo 'Upstream history changed. Review manually.'
+            exit 1
+          }
+
+          git diff --quiet "$base" "$new" -- .github/workflows || {
+            echo 'Review workflow changes manually.'
+            exit 1
+          }
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          git merge --no-ff --no-edit "$new"
+          git push --atomic origin HEAD:refs/heads/main "$new:refs/heads/backup-upstream-main"
+
+  packages:
+    if: github.repository == 'Dayong99/macoverseas' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Backup release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import os, subprocess, json, tempfile, hashlib, urllib.parse
+
+          def api(path,*args):
+              return json.loads(subprocess.check_output(['gh','api',path,*args]))
+
+          def pages(path):
+              return [item for page in api(path+'?per_page=100','--paginate','--slurp') for item in page]
+
+          src='repos/'+os.environ['UP']+'/releases'
+          dst='repos/'+os.environ['GITHUB_REPOSITORY']+'/releases'
+
+          drafts={r['tag_name']:r for r in pages(dst) if r['draft']}
+          total=0
+
+          for r in pages(src):
+              if r['draft']:
+                  continue
+
+              assets=pages(src+'/'+str(r['id'])+'/assets')
+              if not assets:
+                  continue
+
+              tag='mac-backup-'+str(r['id'])
+
+              d=drafts.get(tag) or api(
+                  dst,'-f','tag_name='+tag,
+                  '-F','draft=true',
+                  '-f','name=Backup '+r['tag_name'],
+                  '-f','body='+r['html_url']
+              )
+
+              known={a['name']:a for a in pages(dst+'/'+str(d['id'])+'/assets')}
+
+              for a in assets:
+                  if a['state']!='uploaded':
+                      continue
+
+                  total+=1
+                  name=str(a['id'])+'-'+a['name']
+
+                  if name in known:
+                      prior=known[name]
+                      if prior['state']!='uploaded' or prior['size']!=a['size']:
+                          raise RuntimeError('Check incomplete draft asset '+name)
+                      continue
+
+                  with tempfile.TemporaryDirectory() as folder:
+                      path=folder+'/file'
+
+                      with open(path,'wb') as f:
+                          subprocess.run([
+                              'gh','api',src+'/assets/'+str(a['id']),
+                              '-H','Accept: application/octet-stream'
+                          ],stdout=f,check=True)
+
+                      with open(path,'rb') as f:
+                          digest='sha256:'+hashlib.file_digest(f,'sha256').hexdigest()
+
+                      if os.stat(path).st_size!=a['size'] or (a.get('digest') and a['digest']!=digest):
+                          raise RuntimeError('Download verification failed')
+
+                      url='https://uploads.github.com/'+dst+'/'+str(d['id'])+'/assets?'+urllib.parse.urlencode({'name':name})
+
+                      result=json.loads(subprocess.check_output([
+                          'curl','-fsS',
+                          '-H','Authorization: Bearer '+os.environ['GH_TOKEN'],
+                          '-H','Content-Type: application/octet-stream',
+                          '--data-binary','@'+path,url
+                      ]))
+
+                      if result['size']!=a['size'] or (result.get('digest') and result['digest']!=digest):
+                          raise RuntimeError('Upload verification failed')
+
+                      print('Saved',repr(name),digest)
+
+          print('Release assets found:',total)
+
+          if not total:
+              print('::warning::No uploaded release assets found.')
