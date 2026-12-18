@@ -4,30 +4,43 @@
 
 # Mac外区伴侣（MacOverseas）
 
-**专为中国大陆 Mac 打造的原生外区生态体检与解锁启动台。**
+<p>
+  <b>简体中文</b> · <a href="README.ja.md">日本語</a>
+</p>
 
-开机免密码只读体检 · 内置海外定位与国行区码解锁 · 原生 Liquid Glass 质感  
-支持 Apple Silicon（M 系列）与 Intel 芯片 · 需 macOS 13 及以上（macOS 26+ 自动启用液态玻璃）
+**原生 macOS 跨区 Apple 生态体检与解锁启动台。**
+
+开机免密码只读体检 · 内置跨区定位与硬件区码解锁 · 原生 Liquid Glass 质感 · 支持简体中文 / 日本語  
+支持 Apple Silicon（M 系列）与 Intel 芯片 · 需 macOS 13 及以上（macOS 26+ 自动启用液态玻璃）  
+<sub>※ <b>Siri AI / Apple 智能</b>与 <b>ChatGPT 扩展</b>受苹果硬件限制仅支持 <b>Apple Silicon（M 系列）</b>，Intel 芯片无法解锁，仅支持 Apple News / 国际版地图等其余 6 项免 SIP 外区功能。</sub>
 
 <p>
   <img src="https://img.shields.io/badge/macOS-13%2B%20%7C%20Liquid%20Glass%2026%2B-111827?style=flat-square&logo=apple&logoColor=white" alt="macOS 13+" />
   <img src="https://img.shields.io/badge/Arch-Apple%20Silicon%20%26%20Intel-2563EB?style=flat-square" alt="Universal 2" />
-  <img src="https://img.shields.io/badge/Version-v1.1.0-EA580C?style=flat-square" alt="Version v1.1.0" />
+  <img src="https://img.shields.io/badge/Version-v1.2.3-EA580C?style=flat-square" alt="Version v1.2.3" />
+  <img src="https://img.shields.io/badge/Languages-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E-7C3AED?style=flat-square" alt="Languages 简体中文 | 日本語" />
   <img src="https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-16A34A?style=flat-square" alt="License" />
-  <a href="https://x.com/xiaoyuboi"><img src="https://img.shields.io/badge/%40xiaoyuboi-111827?style=flat-square&logo=x&logoColor=white" alt="X @xiaoyuboi" /></a>
 </p>
 
 <p>
-  <a href="https://github.com/yushu-ing/MacOverseas/releases/download/v1.1.0/MacOverseas-1.1.0-macOS-Universal.dmg"><img src="assets/btn-download.png" alt="下载最新版本 v1.1.0 (Universal 2 DMG)" width="368" /></a>
+  <a href="https://github.com/yushu-ing/MacOverseas/releases/download/v1.2.3/MacOverseas-1.2.3-macOS-Universal.dmg"><img src="assets/btn-download.png" alt="下载最新版本 v1.2.3 (Universal 2 DMG)" width="368" /></a>
 </p>
+
+[📦 全部版本 / ZIP](https://github.com/yushu-ing/MacOverseas/releases) · [💬 问题反馈](#问题反馈与交流) · [✨ 8 大解锁场景](#覆盖的-8-大外区解锁场景) · [🚀 快速上手](#怎么用) · [🛡 权限与隐私](#权限边界风险声明与网络隐私披露)
 
 <p>
-  <a href="https://mp.weixin.qq.com/s/pu3j3DanNvw-RQuVVMUMWA"><img src="assets/card-tutorial.png" alt="微信公众号小宇黑科技：Siri 接入 ChatGPT 国行 Mac 解锁保姆级教程（点击阅读）" width="576" /></a>
+  <a href="https://yushu.ing"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="assets/studio/yushu.svg#dark" /><img
+    src="assets/studio/yushu.svg" width="24%" height="76" alt="宇数工作室 · yushu.ing" /></picture></a><a href="assets/qr-wechat.png"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="assets/studio/wechat.svg#dark" /><img
+    src="assets/studio/wechat.svg" width="19%" height="76" alt="公众号 · 小宇黑科技，查看二维码" /></picture></a><a href="https://space.bilibili.com/82363089"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="assets/studio/bilibili.svg#dark" /><img
+    src="assets/studio/bilibili.svg" width="19%" height="76" alt="B 站 · 小宇Boi" /></picture></a><a href="https://x.com/xiaoyuboi"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="assets/studio/x.svg#dark" /><img
+    src="assets/studio/x.svg" width="19%" height="76" alt="X · @xiaoyuboi" /></picture></a><a href="https://github.com/yushu-ing/.github/blob/main/profile/QQ.md"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="assets/studio/qq.svg#dark" /><img
+    src="assets/studio/qq.svg" width="19%" height="76" alt="QQ · 复制号码或加入频道" /></picture></a>
 </p>
-
-[📖 保姆级图文教程](https://mp.weixin.qq.com/s/pu3j3DanNvw-RQuVVMUMWA) · [📦 全部版本 / ZIP](https://github.com/yushu-ing/MacOverseas/releases) · [💬 问题反馈](#问题反馈与交流) · [✨ 8 大解锁场景](#覆盖的-8-大外区解锁场景) · [🚀 快速上手](#怎么用) · [🛡 权限与隐私](#权限边界风险声明与网络隐私披露)
-
-<br />
 
 <img src="assets/preview-home.png" alt="Mac外区伴侣主界面：全部已就绪与 8 项外区能力" width="760" />
 
@@ -97,9 +110,9 @@
 
 | 场景 | 系统门槛 | 核心做法 | 需要关 SIP？ |
 |---|---|---|---|
-| **Siri AI / Apple 智能** | Apple Silicon + **macOS 15.1+**（中文界面 **15.4+**） | 国行 `CH/A` 用内置 `enableMacosAI` 伪装 `LL/A` + 内置一键海外定位 + 外区 ID + 代理 TUN/PCC | 仅国行需调 SIP（外版免） |
-| **Siri ChatGPT 扩展** | Apple Silicon + **macOS 15.2+** | 依赖 Apple 智能前置 + OpenAI 支持地区节点（避开香港/大陆）+ 进程走 TUN | 同上 |
-| **Apple News & News+** | macOS 13+ | 软件内置一键切美区定位与地区（保留中文界面）+ 代理放行 | **无需关闭 SIP** |
+| **Siri AI / Apple 智能** | **仅 Apple Silicon（Intel 不支持）** + **macOS 15.1+**（中文 / 日语界面 **15.4+**） | 国行 `CH/A` 用内置 `enableMacosAI` 伪装 `LL/A` + 内置一键海外定位 + 外区 ID + 代理 TUN/PCC | 仅国行需调 SIP（外版免） |
+| **Siri ChatGPT 扩展** | **仅 Apple Silicon（Intel 不支持）** + **macOS 15.2+** | 依赖 Apple 智能前置 + OpenAI 支持地区节点（避开香港/大陆）+ 进程走 TUN | 同上 |
+| **Apple News & News+** | macOS 13+ | 软件内置一键切美区定位与地区（保留中文/日语界面）+ 代理放行 | **无需关闭 SIP** |
 | **国际版苹果地图 & 3D** | macOS 13+ | 软件内置一键切旧金山解锁国际服、3D 建筑、街景与海外公交，去掉高德标 | **无需关闭 SIP** |
 | **聚焦搜索与国际天气** | macOS 13+ | 切换系统地区与 `countryd` 至海外 + 代理放行 `*.smoot.apple.com` | **无需关闭 SIP** |
 | **iCloud+ 私密代理** | macOS 13+ | 非云上贵州外区 iCloud+ 主账户 + 放行 `mask.icloud.com` / `*.apple-dns.net` | **无需关闭 SIP** |
@@ -113,20 +126,41 @@
 
 ## 怎么用？
 
-> 完整图文步骤（含国行 Siri AI 接入 ChatGPT 实操与网络配置），推荐直接阅读公众号保姆级教程：**[《免费开源！国行 Mac 限制功能一键全开：Siri AI 接入 ChatGPT 保姆级教程》](https://mp.weixin.qq.com/s/pu3j3DanNvw-RQuVVMUMWA)**。
-
-1. 点击顶部蓝色按钮直接下载最新版 `MacOverseas-1.1.0-macOS-Universal.dmg`（或在 **[Releases 页面](https://github.com/yushu-ing/MacOverseas/releases)** 获取 `.zip` 压缩包与 SHA-256 校验文件），双击打开镜像后把 **`Mac外区伴侣.app`** 拖入「应用程序」。
+1. 点击顶部蓝色按钮直接下载最新版 `MacOverseas-1.2.3-macOS-Universal.dmg`（或在 **[Releases 页面](https://github.com/yushu-ing/MacOverseas/releases)** 获取 `.zip` 压缩包与 SHA-256 校验文件），双击打开镜像后把 **`Mac外区伴侣.app`** 拖入「应用程序」。
 2. 按顶部提示放行打开后，应用会**免密码自动完成只读体检**：一眼看清本机区码（国行 `CH/A` / 已伪装 / 外版）、系统版本门槛、网络纯净度与 8 项外区状态。
 3. **仅解锁 Apple News / 国际版地图 / 聚焦与天气**：**无需关闭 SIP**，直接点对应图标按卡片内指引一键切海外定位即可生效。
-4. **国行 `CH/A` 解锁 Apple 智能与 ChatGPT 扩展**：点击「Apple 智能」卡片，先按内置 3 步恢复模式引导放开第三方内核扩展（`csrutil enable --without kext`，仅开一扇小窗、不关全套 SIP），再回到软件点 **「一键安装国行区码解锁」** 并前往系统设置批准重启；网络或分流规则拿不准时，随时按 `⇧⌘P` 点 **「交给 AI 全搞定」** 打包脱敏诊断交给本机 AI 助手排查。
+4. **国行 `CH/A` 解锁 Apple 智能与 ChatGPT 扩展（仅限 Apple Silicon M 系列，Intel 芯片不支持）**：点击「Apple 智能」卡片，先按内置 3 步恢复模式引导放开第三方内核扩展（`csrutil enable --without kext`，仅开一扇小窗、不关全套 SIP），再回到软件点 **「一键安装国行区码解锁」** 并前往系统设置批准重启；网络或分流规则拿不准时，随时按 `⇧⌘P` 点 **「交给 AI 全搞定」** 打包脱敏诊断交给本机 AI 助手排查。
 
 ---
 
 ## 核心亮点
 
 - **只读体检 + 实时纯净度 + 防卡 13%**：自动识别芯片（兼容 Rosetta）、macOS 版本与 Beta、硬件区码三态、`eligibilityd`（`GREYMATTER` / `AMERICIUM`）、`countryd` 锁及旧版 `wloc` HTTPS MITM 拦截；顶栏 **「纯净度」** 胶囊（`⌘K`）从 6 大维度给出 `0～100` 评分，检测 `updates.cdn-apple.com` 是否误走慢速海外代理导致模型下载卡 13%，支持一键复制 `DOMAIN-SUFFIX,cdn-apple.com,DIRECT` 永久治本规则。
+- **中 / 日双语原生界面（顶栏一键切换 + 跟随系统）**：应用默认跟随 macOS 系统语言，顶栏内置独立 **「中/日」** 液态玻璃胶囊，**左键一点即可免重启热切 简体中文 ↔ 日本語**（右键胶囊或在 **「更多 (`…`)」/ 菜单栏「操作」** 随时切换与恢复跟随系统）；体检引擎原生区分中文与日语 Apple Intelligence 资格，并自动输出对应语言的脱敏报告与 AI 接管指令。
 - **极简启动台 + 多 AI 接管（`⇧⌘P`）**：首页 8 枚原生大图标瓷砖，已完成项自动收拢、只聚焦下一步；一键打包脱敏现状与待办，自动识别本机反重力（Antigravity）、ChatGPT、Claude、T3 Code、Cursor、DeepSeek、Kimi、MiniMax、豆包、腾讯元宝、通义千问、智谱清言等应用，支持深链填入或可选自动粘贴（绝不自动发送）。
 - **高安全边界执行引擎**：内置定位与 `enableMacosAI` 组件在编译期固化全部文件 SHA-256 指纹，提权前后双重校验并拒绝符号链接与多余文件；国行开机加载脚本加固安装至 root 专属 `/Library/Application Support/MacOverseas/` 目录，杜绝 `/usr/local/bin` 可写提权风险。
+
+---
+
+## 常见问题（FAQ）
+
+<details>
+<summary>点击展开：高频排障与顾虑解答（看不到「详细信息…」/ 外置硬盘 / 序列号与保修 / 时区定位 / 系统更新 / 走马灯）</summary>
+
+- **「隐私与安全性」里看不到「部分系统软件需要你注意才能使用 → 详细信息…」或「允许」按钮？**  
+  macOS 15+ 起不再只显示旧版单个「允许」，而是显示 **「部分系统软件需要你注意才能使用 → 详细信息…」**。若未看到该行，请依次核对：① 必须先在软件内点过 **「一键安装国行区码解锁」**（未触发 `kmutil load` 不会出现）；② 若此前已开着「系统设置」，请先按 **`⌘Q` 完全退出系统设置再重新打开**；③ 确认恢复模式两步**顺序未反**（必须先在「启动安全性实用工具」选「降低安全性」并勾选允许第三方内核扩展，**再**在终端执行 `csrutil enable --without kext`，最后重启）；④ 若此前已经批准过一次，该行会立即消失，直接重启 Mac 即可（首次构建 AuxKC 可能自动重启两次）。
+- **外置硬盘启动的 Mac 为什么无法开启 Apple 智能 / Siri AI？**  
+  Apple 官方系统策略禁止外接启动盘开启 Apple 智能与 ChatGPT 扩展（`EXTERNAL_BOOT_DRIVE`，原生美版 Mac 同样会被拦截，与 `RegionSpoof.kext` 无关），需从 Mac **内置硬盘**启动系统。外置启动盘仍可免 SIP 正常解锁 Apple News、国际版地图、聚焦与天气等其余 6 项功能。
+- **会修改硬件序列号或影响保修吗？主力机能用吗？与 Mac 运行 iOS App 冲突吗？**  
+  **绝不修改序列号**，全部为纯软件层配置且可一键回退，不影响硬件保修。Apple News、国际版地图、聚焦与天气、私密代理、TV+ 与安全回退 **6 项全程免关 SIP、零副作用、不影响 Mac 运行 iPhone/iPad App**，主力机可放心使用；仅国行 `CH/A` 解锁 Apple 智能与 ChatGPT 扩展需要 `csrutil enable --without kext` + 降低安全性（开启期间无法在 Mac 打开 iOS/iPadOS App，随时可在第 8 格「安全回退」卸载并回恢复模式切回「完整安全性」+ `csrutil enable`）。
+- **切海外定位会影响其他软件或系统时区吗？**  
+  本工具仅写入 `locationd` 模拟坐标与锁定 `countryd` 国家码，**不会直接修改时区**；但如果开启了 **系统设置 → 通用 → 日期与时间 → 使用当前位置自动设置时区**，系统可能会按模拟位置切到美西时间，建议关闭该自动开关并固定本地时区。仅依赖 macOS 系统定位（CoreLocation）的应用（如系统天气「当前位置」、网页地理定位、查找）会读到模拟位置，不影响只看 IP 或不读定位的软件，随时可在「安全回退」一键还原。
+- **macOS 系统更新后会失效吗？需要关闭自动更新吗？**  
+  不需要长期关闭安全更新。常规小版本更新一般不受影响；升级 macOS 大版本或 Beta 前，先点第 8 格 **「安全回退（`⌘8`）」** 一键恢复定位与国家码（必要时卸载扩展），升完再一键切回或刷新资格即可。
+- **为什么开出来 Siri 还是「走马灯」/ 没用上新版 LLM Siri，或模型下载卡 13%？**  
+  屏幕边缘彩色流光（跑马灯/走马灯）本身就是基础 Apple 智能激活后的新 Siri 动效；接入 ChatGPT 需在 **系统设置 → Apple 智能与 Siri** 启用 ChatGPT 扩展并使用 OpenAI 支持地区节点（避开香港/大陆）；新版 LLM Siri（`AMERICIUM / Linwood`）目前仍由苹果服务端灰度推送且要求英文系统语言；若模型下载卡 13%，点顶栏 **「纯净度（`⌘K`）」** 一键复制 `DOMAIN-SUFFIX,cdn-apple.com,DIRECT` 规则直连国内苹果 CDN 即可跑满速。
+
+</details>
 
 ---
 
@@ -175,7 +209,7 @@ bash Tools/package.sh         # 生成 Universal 2 DMG、ZIP 与 SHA-256 校验�
 下载 Release 安装包后可按如下命令核对完整性：
 
 ```sh
-shasum -a 256 MacOverseas-1.1.0-macOS-Universal.dmg
+shasum -a 256 MacOverseas-1.2.3-macOS-Universal.dmg
 ```
 
 </details>
