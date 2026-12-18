@@ -1,13 +1,13 @@
 # MacOverseas 自动化维护 Loop 工具链
 
-参考 yetone（Magpie）的「3 条 Loop + 3 项底座」工作流，针对 `Mac外区伴侣（MacOverseas）` 的 **初期保守半自动模式** 搭建。
+参考 yetone（Magpie）的「3 条 Loop + 3 项底座」工作流，针对 `Mac解锁助手（MacOverseas）` 的 **初期保守半自动模式** 搭建。
 
 ## 1. 三条 Loop 分工
 
 | Loop | 建议周期 | 职责 | 放权与取舍红线（初期半自动） |
 |---|---|---|---|
-| **Loop 1** | 每 30 分钟 | 巡检 GitHub Issues / PR 与本机 QQ/公众号人工投喂池；**建议一概不听、真实反馈积极吸纳**；Bug **先复现再修**（复现不了仅特别恶性 P0 才修），跑全测提 Draft PR、实测审查社区 PR、拟好回复草稿 | 严禁自动 merge/close/comment/push main；严禁盲改不可复现的非恶性问题 |
-| **Loop 2** | 每 2 小时 | 跟踪 `@xiaoyuboi` 相关主帖回复 + 单次合并全站 X 搜索；0 Token 游标去重 + 轻模型初筛（**只捞真实反馈/Bug/障碍，直接过滤冗余功能建议**）；Bug **先复现再修**（不可复现仅特别恶性 P0 才修），提 Draft PR 并拟好带 `@` 回复草稿 | 严禁自动发推/回复/合 PR/发 Release；严禁迎合功能建议堆砌冗余 |
+| **Loop 1** | 每 30 分钟 | 巡检 GitHub Issues / PR 与本机 QQ/公众号人工投喂池；**建议一概不听、真实反馈积极吸纳**；Bug **先复现再修**（复现不了仅特别恶性 P0 才修），跑全测提 Draft PR、实测审查社区 PR、拟好回复草稿（遇复杂多步手动排障时**优先附「可直接复制给 AI 一步步陪跑的安全提示词」**并如实区分是否可靠更新版本自动解决） | 严禁自动 merge/close/comment/push main；严禁盲改不可复现的非恶性问题 |
+| **Loop 2** | 每 2 小时 | 跟踪 `@xiaoyuboi` 相关主帖回复 + 单次合并全站 X 搜索；0 Token 游标去重 + 轻模型初筛（**只捞真实反馈/Bug/障碍，直接过滤冗余功能建议**）；Bug **先复现再修**（不可复现仅特别恶性 P0 才修），提 Draft PR 并拟好带 `@` 回复草稿（遇多步手动排障时提示可交由 AI 逐步引导或看现成提示词，并诚实说明更新能力边界） | 严禁自动发推/回复/合 PR/发 Release；严禁迎合功能建议堆砌冗余 |
 | **Loop 3** | 每日北京时间 03:00 | 审计最近 24h 提交与 `loop/*` 分支去屎山（含纠偏盲目迎合用户建议或不可复现盲修的 PR）、检查提权/SHA-256/隐私脱敏红线、更新 `.agent/LESSONS.md`（同错跨 3 天复发自动提 PR 升规写入 `AGENTS.md`）、维护本机黑名单 | 所有代码重构与升规均通过 Draft PR 提交 |
 
 ## 2. 仓库公有文件 vs 本机私有状态目录
@@ -39,7 +39,7 @@
     "smtp_host": "smtp.feishu.cn",
     "smtp_port": 465,
     "smtp_security": "ssl",
-    "sender_name": "Mac外区伴侣 Loop",
+    "sender_name": "Mac解锁助手 Loop",
     "sender_email": "your-bot@example.com",
     "smtp_password": "<飞书邮箱第三方客户端专用密码>",
     "recipient_email": "maintainer@example.com"
