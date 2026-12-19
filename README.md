@@ -1,6 +1,3 @@
-> [!NOTE]
-> **最新动态**：作者正在测试 **macOS 27.3** 相关功能，即将发版，敬请期待。
-
 <div align="center">
 
 <img src="assets/icon.png" alt="Mac解锁助手 (MacOverseas) — macOS Apple Ecosystem Unlock App Icon" width="96" />
@@ -21,13 +18,13 @@
 <p>
   <img src="https://img.shields.io/badge/macOS-13%2B%20%7C%20Liquid%20Glass%2026%2B-111827?style=flat-square&logo=apple&logoColor=white" alt="macOS 13+" />
   <img src="https://img.shields.io/badge/Arch-Apple%20Silicon%20%26%20Intel-2563EB?style=flat-square" alt="Universal 2" />
-  <img src="https://img.shields.io/badge/Version-v1.2.3-EA580C?style=flat-square" alt="Version v1.2.3" />
+  <img src="https://img.shields.io/badge/Version-v1.3.0-EA580C?style=flat-square" alt="Version v1.3.0" />
   <img src="https://img.shields.io/badge/Languages-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20%7C%20English-7C3AED?style=flat-square" alt="Languages 简体中文 | 日本語 | English" />
-  <img src="https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-16A34A?style=flat-square" alt="License" />
+  <img src="https://img.shields.io/badge/License-GPL--3.0%20%2F%20Apache--2.0-16A34A?style=flat-square" alt="License GPL-3.0 / Apache-2.0" />
 </p>
 
 <p>
-  <a href="https://github.com/yushu-ing/MacOverseas/releases/download/v1.2.3/MacOverseas-1.2.3-macOS-Universal.dmg"><img src="assets/btn-download.png" alt="下载最新版本 v1.2.3 (Universal 2 DMG)" width="368" /></a>
+  <a href="https://github.com/yushu-ing/MacOverseas/releases/download/v1.3.0/MacOverseas-1.3.0-macOS-Universal.dmg"><img src="assets/btn-download.png" alt="下载最新版本 v1.3.0 (Universal 2 DMG)" width="368" /></a>
 </p>
 
 [📦 全部版本 / ZIP](https://github.com/yushu-ing/MacOverseas/releases) · [💬 问题反馈](#问题反馈与交流) · [✨ 8 大解锁场景](#覆盖的-8-大外区解锁场景) · [🚀 快速上手](#怎么用) · [🛡 权限与隐私](#权限边界风险声明与网络隐私披露)
@@ -116,7 +113,7 @@
 |---|---|---|---|
 | **Siri AI / Apple 智能** | **仅 Apple Silicon（Intel 不支持）** + **macOS 15.1+**（中文 / 日语界面 **15.4+**） | 国行 `CH/A` 用内置 `enableMacosAI` 伪装 `LL/A` + 内置一键海外定位 + 外区 ID + 代理 TUN/PCC | 仅国行需调 SIP（外版免） |
 | **Siri ChatGPT 扩展** | **仅 Apple Silicon（Intel 不支持）** + **macOS 15.2+** | 依赖 Apple 智能前置 + OpenAI 支持地区节点（避开香港/大陆）+ 进程走 TUN | 同上 |
-| **Siri 使用任何模型** *(即将发版)* | **仅 Apple Silicon** + **macOS 27.3+ 国区千问轨** | 免关 SIP 本地桥接，将 macOS 27.3+ 国区千问扩展接入 **Claude / DeepSeek / GPT / Gemini / 任意自定义模型**并支持实时 SSE 流式传输（需处于国区千问轨，会取舍 Apple News / 国际版地图 / 原生 ChatGPT 等海外功能；海外机直接用原生 ChatGPT） | **无需关闭 SIP** |
+| **Siri 使用任何模型** *(即将发版)* | **仅 Apple Silicon** + **macOS 27.3+ 国区千问轨** | 免关 SIP 本地桥接，将 macOS 27.3+ 国区千问扩展接入 **Claude / DeepSeek / GPT / Gemini / 任意自定义模型**并支持实时 SSE 流式传输；**登录内置双模式**：无中国大陆手机号可点「免手机号一键本地授权」，有 `+86` 手机号也可原样透传官方千问登录（需处于国区千问轨，会取舍 Apple News / 国际版地图 / 原生 ChatGPT 等海外功能；海外机详情见下方 FAQ） | **无需关闭 SIP** |
 | **Apple News & News+** | macOS 13+ | 软件内置一键切美区定位与地区（保留中文/日语界面）+ 美/英/加/澳出口校验 | **无需关闭 SIP** |
 | **国际版苹果地图 & 3D** | macOS 13+ | 软件内置一键切旧金山解锁国际服、3D 建筑、街景与海外公交，去掉高德标 | **无需关闭 SIP** |
 | **聚焦搜索与国际天气** | macOS 13+ | 切换系统地区与 `countryd` 至海外 + 代理放行 `*.smoot.apple.com` | **无需关闭 SIP** |
@@ -132,7 +129,7 @@
 
 ## 怎么用？
 
-1. 点击顶部蓝色按钮直接下载最新版 `MacOverseas-1.2.3-macOS-Universal.dmg`（或在 **[Releases 页面](https://github.com/yushu-ing/MacOverseas/releases)** 获取 `.zip` 压缩包与 SHA-256 校验文件），双击打开镜像后把 **`Mac解锁助手.app`** 拖入「应用程序」。
+1. 点击顶部蓝色按钮直接下载最新版 `MacOverseas-1.3.0-macOS-Universal.dmg`（或在 **[Releases 页面](https://github.com/yushu-ing/MacOverseas/releases)** 获取 `.zip` 压缩包与 SHA-256 校验文件），双击打开镜像后把 **`Mac解锁助手.app`** 拖入「应用程序」。
 2. 按顶部提示放行打开后，应用会**免密码自动完成只读体检**：一眼看清本机区码（国行 `CH/A` / 已伪装 / 外版）、系统版本门槛、网络纯净度与 8 项外区状态。
 3. **仅解锁 Apple News / 国际版地图 / 聚焦与天气**：**无需关闭 SIP**，直接点对应图标按卡片内指引一键切海外定位即可生效。
 4. **国行 `CH/A` 解锁 Apple 智能与 ChatGPT 扩展（仅限 Apple Silicon M 系列，Intel 芯片不支持）**：点击「Apple 智能」卡片，先按内置 3 步恢复模式引导放开第三方内核扩展（`csrutil enable --without kext`，仅开一扇小窗、不关全套 SIP），再回到软件点 **「一键安装国行区码解锁」** 并前往系统设置批准重启；网络或分流规则拿不准时，随时按 `⇧⌘P` 点 **「交给 AI 全搞定」** 打包脱敏诊断交给本机 AI 助手排查。
@@ -151,7 +148,15 @@
 ## 常见问题（FAQ）
 
 <details>
-<summary>点击展开：高频排障与顾虑解答（ChatGPT 登录失败 / 海外版安全与常驻 / 看不到「详细信息…」/ 旧资格锁 uchg 解除失败 / 外置硬盘 / 序列号与保修 / 时区定位 / 系统更新 / 走马灯）</summary>
+<summary>点击展开：高频排障与技术说明（无中国手机号免登千问 / 海外机替换 ChatGPT 技术难题与共建邀请 / ChatGPT 登录失败 / 海外版安全与常驻 / 看不到「详细信息…」/ 旧资格锁 uchg 解除失败 / 外置硬盘 / 序列号与保修 / 时区定位 / 系统更新 / 走马灯）</summary>
+
+- **没有中国大陆 `+86` 手机号怎么登录「Siri 使用任何模型」？海外版 Mac 临时想体验怎么办？**  
+  - **免手机号双模式登录**：启用本软件的免 SIP 千问桥接后，在系统设置点击「登录千问」会自动弹出本地双选页——**无中国手机号（含海外用户）**直接点 **「免手机号 · 一键本地快捷授权」**，纯本机完成 OAuth 授权且零数据发往阿里；**有中国大陆手机号**并希望保留官方登录态的用户，可点下方 **「使用官方千问登录」** 原样透明透传。
+  - **海外版 Mac（`LL/A` / `J/A` 等）免关 SIP 临时反切国区轨**：按 macOS 27.3 官方 `OSEligibility`（`ChinaPolicy`）策略，非国行机器在 `countryd` 定位锁定为 `CN` 且「媒体与购买项目」账单区为 `CN`（或退出媒体与购买项目登录）并重启后可命中千问轨（苹果白名单原生允许 `en-US` / `en-GB` 等英文系统），随后即可配合上述免手机号本地授权使用任意大模型。**注意代价**：停留在国区轨期间会暂时失去 Apple News、国际版苹果地图与外区原生 ChatGPT，且登回外区 App Store 后会被系统切回海外轨，因此目前仅作为海外极客的临时体验方案。
+- **为什么海外版 Mac 不能免关 SIP 直接把原生「ChatGPT 扩展」换成 Claude / DeepSeek？（「关 SIP + 关 AMFI」路线简析 & 期待各路大神共建！）**  
+  - **底层原因**：实查 macOS 27.3 `Anvil.framework` 与苹果远程签名配置 `NSPConfiguration` 发现，苹果对国行千问（`prod-yabuli.qianwen.com`）关闭了隐私代理（`set_usesNWLoader(false)`）走普通 HTTPS，因此能免关 SIP 桥接；但对海外原生 ChatGPT 扩展强制启用了 `set_usesNWLoader(true)`，并将 `api.chatgpt.com` / `auth.openai.com` / `api.openai.com` 锁进 **Cloudflare OHTTP 端到端加密网关（`oai-gateway.cloudflare.com`）**——请求出进程前即完成 HPKE 加密并走 `apple-relay` 中继，普通 `/etc/hosts` 与本地 CA 均无法拦截，且框架内置的 `Overrides` 覆写门控限定仅苹果内部工程机（`isInternalInstall`）生效。
+  - **已知的「两个全关（关 SIP + 关 AMFI）」研究路线及为何暂不内置**：目前理论上唯一能在海外轨直接劫持原生 ChatGPT 扩展的思路，是在恢复模式**同时关闭 SIP（`csrutil disable`）并关闭 AMFI（`nvram boot-args="amfi_get_out_of_my_way=1"`）**，再对系统进程 `BlackPowderInferenceExtension` 做运行时注入/Hook 绕过 OHTTP 或改写 Base URL。但关闭 AMFI 会导致苹果设备完整性校验不通过（`deviceIsInsecure`），**直接破坏 Apple Intelligence 云端私有计算（PCC）并大幅降低整机安全性**，违背本软件的安全底线，因此 **Mac解锁助手绝不内置或引导普通用户采用此方案**。
+  - **期待各路大神一起攻克！** 如果你对 macOS `Anvil` / `NetworkServiceProxy` / `GenerativePartnerService`（苹果已在 27.3 底层重构多供应商 `ExternalProviderService`）有深入研究，或发现无需关闭 AMFI/破坏 PCC 的优雅方案，非常欢迎在 **[GitHub Issues](https://github.com/yushu-ing/MacOverseas/issues)** 或直接提交 PR 一起交流共建，解决这个全球 Mac 用户的终极难题！
 
 - **系统设置「ChatGPT 扩展」跳转浏览器登录成功后，返回却报「无法登录：登录账户时出现问题」？**  
   浏览器走系统 HTTP 代理所以网页端能登录，但跳回系统设置后由后台扩展进程完成 OAuth 凭证回调（不走普通系统代理），常见原因是未开 TUN、节点走香港/大陆、出口 IP 漂移或默认浏览器回调被拦截。建议按顺序排查：① 代理选干净的**美国 / 日本 / 新加坡**节点并临时切换为 **「全局（Global）+ TUN / 增强模式」**；② 临时把系统默认浏览器设为 **Safari**，并关闭 **iCloud 私密代理**及旧版 Apple MITM；③ 按 **`⌘Q` 完全退出「系统设置」** 重开后再点登录（仍报风控可点软件顶栏 **「纯净度（`⌘K`）」** 换低风险节点；登录绑定成功后即可切回规则模式）；④ 若不想绑定账号，直接开启「使用 ChatGPT」匿名模式同样可用。
@@ -186,20 +191,22 @@
 - **日常打开与全部体检**：纯只读，**无需管理员密码**。
 - **仅当你主动点击执行并确认以下操作时**，系统密码框会明确提示「Mac解锁助手需要管理员权限」：
   - **一键切海外定位 / 一键恢复**：修改 `/var/db/locationd` 定位配置与 `/private/var/db/com.apple.countryd/countryCodeCache.plist`（首次修改前自动备份至 `/var/db/mac-location-preferences-probe/`，请勿手动删除）。
+  - **Siri 使用任何模型（macOS 27.3+ 千问桥接，仅主动启用时）**：写入或移除 `/Library/Application Support/MacOverseas/QwenBridge/`（经 SHA-256 验签的 `MacQwenBridgeHelper`）、`/Library/LaunchDaemons/com.chuupiaye.macoverseas.qwenbridge.plist`、系统钥匙串中的本机限定 CA（`nameConstraints = critical`，**严格仅限千问 3 域名**，签发叶证书后即粉碎 `ca.key`）以及 `/etc/hosts` 专用 `# MacOverseas-QwenBridge-BEGIN/END` 标记块；API Key 另以用户专属 `0600` 缓存在 `~/Library/Application Support/MacOverseas/qwenbridge-client.json`（卸载时同步彻底清理，**全程免关 SIP**）。
   - **国行区码解锁安装 / 刷新 / 卸载**：写入或移除 `/Library/Extensions/RegionSpoof.kext`、`/Library/Application Support/MacOverseas/region-kext-load.sh` 与 `/Library/LaunchDaemons/com.local.regionkext.plist`。
   - **旧版 Apple CDN 临时 hosts 还原**：仅清理 `/etc/hosts` 中历史遗留的加速标记行（v1.1.0 不再主动写入 `/etc/hosts`）。
 
 ### 2. 风险与副作用声明
 
-- 国行 `CH/A` 解锁 Apple 智能需在恢复模式勾选「降低安全性 → 允许第三方内核扩展」并执行 `csrutil enable --without kext`，启用后 **Mac 将无法运行 iPhone / iPad 版 iOS App**；如需恢复原厂最高安全性，请在「安全回退」（`⌘8`）一键卸载扩展后，回到恢复模式「启动安全性实用工具」切回「完整安全性」并执行 `csrutil enable`。
-- 仅解锁 Apple News、国际版地图、聚焦与天气、TV+ / 媒体等场景 **全程无需关闭 SIP，零上述副作用**。
+- 国行 `CH/A` 解锁 Apple 智能需在恢复模式勾选「降低安全性 → 允许第三方内核扩展」并执行 `csrutil enable --without kext`，启用后 **Mac 将无法运行 iPhone / iPad 版 iOS App**；如需恢复原厂最高安全性，请在「安全回退」（`⌘0`）一键卸载扩展后，回到恢复模式「启动安全性实用工具」切回「完整安全性」并执行 `csrutil enable`。
+- 仅解锁 Apple News、国际版地图、聚焦与天气、私密代理、TV+ / 媒体及 Siri 使用任何模型等场景 **全程无需关闭 SIP，零上述副作用**。
 - 跨区使用在线服务可能受 Apple 服务条款、地区政策或服务端风控调整影响；修改系统底层配置或升级 macOS / Beta 前建议先做好 **时间机器（Time Machine）备份**。本软件仅供个人学习与跨地区开发测试参考。
 
 ### 3. 网络请求与隐私说明
 
 - 应用不含任何统计埋点或广告 SDK，不收集、不上传个人身份信息。
 - 体检期间会向以下外部端点发起必要只读请求：`api.github.com` / `github.com`（连通性与 Star 数检查）、Apple 公开探针域名（`ls.apple.com`、`guzzoni.apple.com`、`gs-loc.apple.com`、`apple-relay.*`、`mask-api.icloud.com`、`updates.cdn-apple.com`）、`chatgpt.com/cdn-cgi/trace`，以及 `my.ippure.com`（不可达时自动降级 `ipinfo.io`）用于评估出口纯净度。
-- 完整公网 IP 仅在内存中完成分流比对后即刻脱敏为 `a.b.*.*` 并丢弃，界面展示、脱敏报告与 AI 提示词均不包含完整真实 IP、经纬度坐标、密码或订阅链接（出口为 `CN` 时进一步隐藏 ASN 与城市信息）。
+- 仅当你主动配置并启用 **「Siri 使用任何模型（千问桥接）」** 时，本地守护进程与配置弹窗才会向你自行填写的模型 API 端点（如 OpenAI / Anthropic / Gemini / xAI / DeepSeek 或自定义地址）发起模型拉取、连通测试与对话转发请求，并通过系统 DNS 或公共 DNS（`223.5.5.5` / `119.29.29.29` / `1.1.1.1`）绕过 `/etc/hosts` 透传官方千问 `+86` OAuth 登录（选择「免手机号一键本地授权」时零数据发往阿里）；API Key 仅以 `0600` 权限保存在本机，绝不写入脱敏报告或日志。
+- 完整公网 IP 仅在内存中完成分流比对后即刻脱敏为 `a.b.*.*` 并丢弃，界面展示、脱敏报告与 AI 提示词均不包含完整真实 IP、经纬度坐标、密码、API Key 或订阅链接（出口为 `CN` 或非代理本地家宽直连时进一步隐藏 ASN、运营商与城市信息）。
 - 使用「交给 AI 全搞定」时，脱敏指令会写入本机仅当前用户可读文件 `~/Library/Caches/MacOverseas/ai-handoff-latest.md`（权限 `0600`）；若主动点击网页版 AI（如 ChatGPT / Claude / Grok / Perplexity），脱敏指令会经由 URL 参数传给对应网页。
 
 </details>
@@ -221,7 +228,7 @@ bash Tools/package.sh         # 生成 Universal 2 DMG、ZIP 与 SHA-256 校验�
 下载 Release 安装包后可按如下命令核对完整性：
 
 ```sh
-shasum -a 256 MacOverseas-1.2.3-macOS-Universal.dmg
+shasum -a 256 MacOverseas-1.3.0-macOS-Universal.dmg
 ```
 
 </details>
@@ -243,5 +250,6 @@ shasum -a 256 MacOverseas-1.2.3-macOS-Universal.dmg
 
 - 定位、国家码与安全还原引擎：**[chuupiAye/macgps](https://github.com/chuupiAye/macgps)**（MIT License）
 - 内置国行 macOS Apple 智能区码解锁组件（`RegionSpoof.kext`、`install.sh`）：**[SkyBlue997/enableMacosAI](https://github.com/SkyBlue997/enableMacosAI)**（Apache License 2.0，完整许可证与修改声明位于 `Vendor/enableMacosAI/LICENSE`、`Vendor/enableMacosAI/NOTICE.txt` 及 App Bundle 内）
+- macOS 27.3+ 千问扩展 SSE 协议字段兼容参考：**[SirilLM/siri-llm](https://github.com/SirilLM/siri-llm)**（MIT License，完整声明位于 `Helper/NOTICE-QwenBridge.txt` 及 App Bundle 内）
 
-本仓库原创代码采用 [MIT License](LICENSE)；内置第三方组件 `enableMacosAI` 沿用其原始 [Apache-2.0 License](Vendor/enableMacosAI/LICENSE)。
+为防止第三方闭源套壳、二次打包倒卖或私自植入商业代理/中转服务，本仓库原创代码采用 **[GNU General Public License v3.0 (GPL-3.0)](LICENSE)** 开源（历史 `v1.2.3` 及之前版本继续遵循原 MIT 协议；任何基于本项目的二次修改与分发须同步按 GPL-3.0 开源并保留版权声明）；内置第三方组件 `enableMacosAI` 沿用其原始 [Apache-2.0 License](Vendor/enableMacosAI/LICENSE)。

@@ -2382,9 +2382,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 showNotice(
                     title: L("桥接已启动，还差最后 1 步！", ja: "ブリッジ稼働中・あと 1 歩！", en: "Bridge Active — 1 Step Left!"),
                     details: L(
-                        "本地服务已就绪，但检测到系统设置里尚未开启「千问」。\n请前往「Apple 智能与 Siri → 扩展 → 千问」，打开「使用千问」并完成登录，Siri 与写作工具才会生效。",
-                        ja: "ローカルブリッジは稼働中ですが、システム設定の「Qwen」がまだオフです。\n「Apple Intelligence と Siri → 機能拡張 → Qwen」で「Qwen を使用」をオンにしてサインインしてください。",
-                        en: "The local bridge is running, but \"Qwen\" is still off in System Settings.\nGo to Apple Intelligence & Siri → Extensions → Qwen, turn on \"Use Qwen\", and sign in for Siri and Writing Tools to work."
+                        "本地服务已就绪，但系统设置尚未开启「千问」。\n前往「Apple 智能与 Siri → 扩展 → 千问」开启并登录（支持免手机号一键本地授权，也支持官方手机号登录）。",
+                        ja: "ローカルブリッジは稼働中ですが、システム設定の「Qwen」がまだオフです。\n「Apple Intelligence と Siri → 機能拡張 → Qwen」で有効化してサインイン（電話番号不要のローカル認証／公式ログイン両対応）。",
+                        en: "The local bridge is running, but \"Qwen\" is still off in System Settings.\nOpen Apple Intelligence & Siri → Extensions → Qwen, enable it, and sign in (supports no-phone local auth or official Qwen login)."
                     ),
                     glyph: "hand.point.right.fill",
                     tint: .systemOrange,
@@ -3605,9 +3605,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         showNotice(
             title: L("Mac解锁助手 v\(appVersionString)", ja: "MacOverseas v\(appVersionString)", en: "MacOverseas v\(appVersionString)"),
             details: L(
-                "原生 macOS 跨区 Apple 生态体检与解锁启动台。内置跨区定位/国家码引擎（与 MacGPS 互通）及开源区码解锁组件 enableMacosAI（Author: SkyBlue997, Apache-2.0）。",
-                ja: "Mac 向けのネイティブ Apple クロスリージョン診断＆海外機能アンロックランチャー。内蔵ロケーション／国コード制御エンジン（MacGPS 互換）および OSS の enableMacosAI（Author: SkyBlue997, Apache-2.0）を搭載。",
-                en: "Native macOS cross-region Apple ecosystem diagnostics & unlock launcher. Includes built-in location/country-code engine (compatible with MacGPS) and open-source enableMacosAI (Author: SkyBlue997, Apache-2.0)."
+                "原生 macOS 跨区 Apple 生态体检与解锁启动台（GPL-3.0 开源）。内置跨区定位/国家码引擎（与 MacGPS 互通）及开源区码解锁组件 enableMacosAI（Author: SkyBlue997, Apache-2.0）。",
+                ja: "Mac 向けのネイティブ Apple クロスリージョン診断＆海外機能アンロックランチャー（GPL-3.0）。内蔵ロケーション／国コード制御エンジン（MacGPS 互換）および OSS の enableMacosAI（Author: SkyBlue997, Apache-2.0）を搭載。",
+                en: "Native macOS cross-region Apple ecosystem diagnostics & unlock launcher (GPL-3.0). Includes built-in location/country-code engine (compatible with MacGPS) and open-source enableMacosAI (Author: SkyBlue997, Apache-2.0)."
             ),
             glyph: "globe.asia.australia.fill",
             tint: .controlAccentColor,
