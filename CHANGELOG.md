@@ -2,6 +2,25 @@
 
 All notable changes to **Mac解锁助手（MacOverseas）** are documented in this file.
 
+## [Unreleased]
+
+### 更新内容
+- **补齐 Apple News / News+ 分流规则中的 CloudKit 网关（`DOMAIN,gateway.icloud.com`）与完整 News API 域名，修复「App 能打开但提示 `Feed Unavailable`」的分流规则缺口（Refs #20）**：
+  - 在共享规则 SSOT `rules.json` 的 `apple_news` 分组补充精准单域名 `DOMAIN,gateway.icloud.com`（不匹配国区 `*.icloud.com.cn` 与相册/云盘大流量）以及 `news-todayconfig-edge.apple.com`、`news-client.apple.com`、`news-client-search.apple.com`、`news-sports-events.apple.com`、`news-assets.apple.com`、`news.apple.com`，并通过 `Tools/sync-rules.py` 同步至 `Sources/GeneratedRules.swift` 与 `docs/rules.generated.js`。
+  - 在不增加任何 UI 控件与弹窗高度的前提下，精炼替换 `ScenarioEvaluator.evaluateAppleNews` 两处三语提示短句以点出 `gateway.icloud.com` 与 `Feed Unavailable`，并在中/英/日三语 `README` 折叠 FAQ 补齐 `Feed Unavailable` 完整排障指引。
+
+### 修改内容
+- `rules.json`、`Sources/GeneratedRules.swift`、`docs/rules.generated.js`：补齐 `apple_news` 分组精准 `DOMAIN,gateway.icloud.com` 与完整 Apple News API/CDN 域名并同步 SSOT。
+- `Sources/CompanionCore.swift`：等长精炼替换 `evaluateAppleNews` 的 `pep/gcc` 提示与 `Feed Unavailable` 排障短句（三语）。
+- `README.md`、`README.en.md`、`README.ja.md`：在折叠 FAQ 新增 Apple News `Feed Unavailable` 排障条目（三语）。
+- `Tests/main.swift`：新增 Apple News 分流规则完整性（含精确 `DOMAIN,gateway.icloud.com`、不劫持 `icloud.com.cn`/非 News 场景）与三语提示回归单测。
+
+### 原因与踩坑
+- 外部社区 Issue #20 反馈：外版 Mac（`ZP/A`）美区 `AppleLocale=en_US`、`countryd=US`、`pep/gcc=US` 全部绿灯，Apple News 能正常打开进入界面，但页面提示 `Feed Unavailable — There may be a problem with the server or network. Please try again later.`。核查 `/System/Applications/News.app` 签名权限（CloudKit `com.apple.news.public`）、DNS CNAME（`gateway.icloud.com` / `news-edge.apple.com` / `news-todayconfig-edge.apple.com` 共用 `fe2.apple-dns.net` 边缘集群）及仓库 `rules.json` 确认：`rules.json` 原仅收录 `news-edge` / `news-events` / `apple.news` 3 个域名，缺失 `gateway.icloud.com` 与 `news-client` / `news-todayconfig-edge` / `news-client-search` / `news-assets` 等关键端点，导致在软路由/规则模式下这些请求落入 `Apple DIRECT` 直连从而拉取 Feed 失败。
+
+### 验证方式
+- 运行 `python3 Tools/sync-rules.py` 与 `bash build.sh /tmp/MacOverseas-issue-20.app` 全量验证（含全部核心/Swift↔JS 一致性单测、Launchpad 三语 UI 单测、QwenBridge 零 `sudo` 单测及 Universal 2 构建验签）。
+
 ## [1.3.0] - 2026-12-18
 
 ### 更新内容

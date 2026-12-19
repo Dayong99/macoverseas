@@ -1,5 +1,5 @@
 // Auto-generated from rules.json by Tools/sync-rules.py. Do not edit manually.
-const MAC_OVERSEAS_RULES_SHA256 = "ae84d8a711f74d495ace5860b8d5b314dbec351f7b20f938460e0f3fea160f54";
+const MAC_OVERSEAS_RULES_SHA256 = "f715dcd3b43d2a9b1a88bfe5cea1ca2fe86455178f219c276cec522ec5d654f1";
 const MAC_OVERSEAS_RULES = {
   "schemaVersion": 2,
   "sections": [
@@ -48,12 +48,40 @@ const MAC_OVERSEAS_RULES = {
       ],
       "rules": [
         {
+          "type": "DOMAIN",
+          "value": "gateway.icloud.com"
+        },
+        {
           "type": "DOMAIN-SUFFIX",
           "value": "news-edge.apple.com"
         },
         {
           "type": "DOMAIN-SUFFIX",
+          "value": "news-todayconfig-edge.apple.com"
+        },
+        {
+          "type": "DOMAIN-SUFFIX",
+          "value": "news-client.apple.com"
+        },
+        {
+          "type": "DOMAIN-SUFFIX",
+          "value": "news-client-search.apple.com"
+        },
+        {
+          "type": "DOMAIN-SUFFIX",
           "value": "news-events.apple.com"
+        },
+        {
+          "type": "DOMAIN-SUFFIX",
+          "value": "news-sports-events.apple.com"
+        },
+        {
+          "type": "DOMAIN-SUFFIX",
+          "value": "news-assets.apple.com"
+        },
+        {
+          "type": "DOMAIN-SUFFIX",
+          "value": "news.apple.com"
         },
         {
           "type": "DOMAIN-SUFFIX",
