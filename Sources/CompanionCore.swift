@@ -3596,7 +3596,7 @@ enum ScenarioEvaluator {
                 title: L("Apple 出口国家（pep/gcc）", ja: "Apple 出口国（pep/gcc）", en: "Apple Exit Country (pep/gcc)"),
                 value: probesLoading ? L("探测中…", ja: "診断中…", en: "Probing…") : (s.probes.pepGcc ?? L("检测失败", ja: "診断失敗", en: "Check Failed")),
                 status: probesLoading ? .pending : (pepOK ? .pass : .fail),
-                hint: pepOK || probesLoading ? nil : L("需在代理中把 ls.apple.com 与 news-edge/news-events.apple.com 指向美/英/加/澳节点。", ja: "プロキシで ls.apple.com と news-edge / news-events.apple.com を US / GB / CA / AU ノードへ設定してください。", en: "Route ls.apple.com and news-edge/news-events.apple.com to a US, GB, CA, or AU node in your proxy.")
+                hint: pepOK || probesLoading ? nil : L("需在代理中把 ls.apple.com、gateway.icloud.com 与 news-*.apple.com 指向美/英/加/澳节点。", ja: "プロキシで ls.apple.com・gateway.icloud.com・news-*.apple.com を US / GB / CA / AU ノードへ設定してください。", en: "Route ls.apple.com, gateway.icloud.com, and news-*.apple.com to a US, GB, CA, or AU node.")
             ),
             ScenarioCheckItem(
                 title: L("代理接管模式", ja: "プロキシ制御モード", en: "Proxy Routing Mode"),
@@ -3667,7 +3667,7 @@ enum ScenarioEvaluator {
             steps: steps,
             pitfalls: [
                 L("如果打开 News 提示「当前地区无法使用」，90% 是周围国内 Wi-Fi 广播把 countryd 冲回 CN；用 MacGPS 锁定 countryd 并重启即可根治。", ja: "News で「現在の地域では利用できません」と出る場合、ほとんどが周囲の中国 Wi-Fi 信号による countryd の CN 上書きです。海外ロック＋再起動で解決します。", en: "If News says unavailable in your region, 90% of the time nearby China Wi-Fi reset countryd to CN; lock countryd overseas and restart to fix it."),
-                L("如果文字能出但图片空白，检查代理是否漏了 news-edge.apple.com / news-events.apple.com 或未开 TUN。", ja: "記事テキストは表示されるのに画像が白紙の場合、news-edge.apple.com / news-events.apple.com のルール漏れまたは TUN オフを確認してください。", en: "If article text loads but images stay blank, check that news-edge.apple.com and news-events.apple.com are proxied and TUN is on."),
+                L("若报 Feed Unavailable 或图片空白，检查代理是否把 gateway.icloud.com 与 news-*.apple.com 置顶走美区并开启 TUN。", ja: "Feed Unavailable や画像白紙が出る場合は、gateway.icloud.com と news-*.apple.com を先頭で US 経由にし TUN を有効化してください。", en: "If Feed Unavailable or blank images appear, pin gateway.icloud.com and news-*.apple.com to a US node and enable TUN."),
             ]
         )
     }

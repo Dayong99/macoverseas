@@ -150,7 +150,7 @@ Apple News や海外版マップのために誤って SIP を無効化したり�
 ## よくある質問（FAQ）
 
 <details>
-<summary>クリックして展開：よくあるトラブル・技術解説（中国電話番号なしでの Qwen 認証 / 海外版 ChatGPT 直接置換の技術課題とコントリビューター募集 / ChatGPT サインイン失敗 / 日本版 Mac の安全性と常駐 / 「詳細…」が表示されない / 旧ロック uchg 解除失敗 / 外付け起動ディスク / シリアル・保証 / タイムゾーン / OS 更新）</summary>
+<summary>クリックして展開：よくあるトラブル・技術解説（中国電話番号なしでの Qwen 認証 / 海外版 ChatGPT 直接置換の技術課題とコントリビューター募集 / Apple News の Feed Unavailable / ChatGPT サインイン失敗 / 日本版 Mac の安全性と常駐 / 「詳細…」が表示されない / 旧ロック uchg 解除失敗 / 外付け起動ディスク / シリアル・保証 / タイムゾーン / OS 更新）</summary>
 
 - **中国の `+86` 電話番号がなくても「Siri で任意モデル」を使えますか？海外版 Mac での暫定手順は？**  
   - **2 モード対応サインイン**：SIP 不要の Qwen ブリッジ起動中にシステム設定で「Qwen にサインイン」を押すと、ローカル選択画面が表示されます。**中国の電話番号がない方（海外ユーザー含む）**は **「電話番号不要・ワンクリックローカル認証」** を選ぶだけでローカル完結（Alibaba への送信ゼロ）で認証完了します。**中国の電話番号をお持ちの方**は下の **「公式 Qwen でサインイン」** から従来の透過ログインも利用できます。
@@ -160,6 +160,8 @@ Apple News や海外版マップのために誤って SIP を無効化したり�
   - **「SIP + AMFI 両無効化」アプローチと本アプリに実装しない理由**：現時点で海外純正 ChatGPT 拡張自体を直接書き換える既知の手法は、リカバリモードで **SIP 無効化（`csrutil disable`）と AMFI 無効化（`nvram boot-args="amfi_get_out_of_my_way=1"`）の両方**を行い、`BlackPowderInferenceExtension` へランタイム注入して OHTTP 回避・URL 書き換えを行う方式のみです。しかし AMFI を無効化するとデバイス完全性検証（`deviceIsInsecure`）に失敗して **Apple Intelligence の Private Cloud Compute（PCC）が動作不能になり、OS 全体の安全性も大きく損なわれる**ため、MacOverseas では意図的に実装・推奨していません。
   - **世界中の開発者・研究者の皆様へ**：macOS 27.3 の `GenerativePartnerService` はすでにマルチプロバイダー構成（`ExternalProviderService`）へ移行しつつあります。AMFI や PCC を壊さずに海外版 Siri のモデルを自由に切り替えられるクリーンな解法を一緒に見つけたい方は、ぜひ **[GitHub Issues](https://github.com/yushu-ing/MacOverseas/issues)** や PR で知見を共有・共同開発していただけると嬉しいです！
 
+- **Apple News アプリは開けるのに「Feed Unavailable（There may be a problem with the server or network）」と表示される場合は？**  
+  「現在の地域では利用できません」が出ずにアプリが開く時点で地域解除自体は成功しており、記事フィード取得用の CloudKit ゲートウェイ（`com.apple.news.public`）や一部 News API が振り分けルールから漏れているケースが大半です。次の順で確認してください：① 一時的にプロキシを **「Global ＋ US / GB / CA / AU ノード」** へ切り替え、**`⌘Q` で News を完全終了して開き直し**、ルール漏れかノード側かを切り分ける；② ルールモード（Clash / Surge / Shadowrocket / OpenWrt PassWall 等）で **`DOMAIN,gateway.icloud.com`**（単一ドメイン完全一致のため `*.icloud.com.cn` や iCloud 写真／Drive 大容量通信には影響しません）・**`ls.apple.com`**・**`news-edge.apple.com`**・**`news-todayconfig-edge.apple.com`**・**`news-client.apple.com`**・**`news-client-search.apple.com`**・**`news-events.apple.com`**・**`news-sports-events.apple.com`**・**`news-assets.apple.com`**・**`news.apple.com`**・**`apple.news`** をすべての `Apple DIRECT` / `geosite:apple-cn` / `GEOIP,CN` より先頭へ配置；③ iCloud が中国区（`iCloud=CN`）で App Store のみ米国アカウントの場合は **Today** と **News+** を分けて確認（有料の **News+** は US/GB/CA/AU サブスクが必要。**システム設定 → Apple Account → iCloud** で News 同期をオフにすると CN CloudKit 干渉を避けられます）；④ 改善しない場合は News 終了後に `~/Library/Containers/com.apple.news/Data/Library/Caches/` を削除するか、より清浄度の高い米国ノードへ変更してください。
 - **システム設定の「ChatGPT 拡張」でブラウザログイン成功後に「サインインできません（アカウントへのサインイン時に問題が発生しました）」と出る場合は？**  
   ブラウザはシステム HTTP プロキシ経由で通っても、システム設定へ戻った後の OAuth トークン交換はバックグラウンドの拡張プロセスが行うため、通常のシステムプロキシを経由しません。次の順でお試しください：① プロキシで低リスクな **米国／日本／シンガポール** ノードを選び、一時的に **「Global ＋ TUN／拡張モード」** にする（香港・中国本土は不可）；② 一時的にデフォルトブラウザを **Safari** にし、**iCloud プライベートリレー**や旧 Apple MITM をオフにする；③ **`⌘Q` でシステム設定を完全終了**して開き直し再度サインイン（失敗が続く場合はツールバーの **「清浄度（`⌘K`）」** で出口一致・リスクスコアを確認。連携完了後はルールモードに戻せます）；④ アカウント連携なしでも「ChatGPT を使用」オンの匿名モード自体はそのまま利用可能です。
 - **日本版などの非中国本土 Mac でもカーネル拡張（kext）の導入・SIP 緩和・管理者権限での常駐は発生しますか？**  

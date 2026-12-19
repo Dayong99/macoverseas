@@ -148,7 +148,7 @@
 ## 常见问题（FAQ）
 
 <details>
-<summary>点击展开：高频排障与技术说明（无中国手机号免登千问 / 海外机替换 ChatGPT 技术难题与共建邀请 / ChatGPT 登录失败 / 海外版安全与常驻 / 看不到「详细信息…」/ 旧资格锁 uchg 解除失败 / 外置硬盘 / 序列号与保修 / 时区定位 / 系统更新 / 走马灯）</summary>
+<summary>点击展开：高频排障与技术说明（无中国手机号免登千问 / 海外机替换 ChatGPT 技术难题与共建邀请 / Apple News 提示 Feed Unavailable / ChatGPT 登录失败 / 海外版安全与常驻 / 看不到「详细信息…」/ 旧资格锁 uchg 解除失败 / 外置硬盘 / 序列号与保修 / 时区定位 / 系统更新 / 走马灯）</summary>
 
 - **没有中国大陆 `+86` 手机号怎么登录「Siri 使用任何模型」？海外版 Mac 临时想体验怎么办？**  
   - **免手机号双模式登录**：启用本软件的免 SIP 千问桥接后，在系统设置点击「登录千问」会自动弹出本地双选页——**无中国手机号（含海外用户）**直接点 **「免手机号 · 一键本地快捷授权」**，纯本机完成 OAuth 授权且零数据发往阿里；**有中国大陆手机号**并希望保留官方登录态的用户，可点下方 **「使用官方千问登录」** 原样透明透传。
@@ -158,6 +158,8 @@
   - **已知的「两个全关（关 SIP + 关 AMFI）」研究路线及为何暂不内置**：目前理论上唯一能在海外轨直接劫持原生 ChatGPT 扩展的思路，是在恢复模式**同时关闭 SIP（`csrutil disable`）并关闭 AMFI（`nvram boot-args="amfi_get_out_of_my_way=1"`）**，再对系统进程 `BlackPowderInferenceExtension` 做运行时注入/Hook 绕过 OHTTP 或改写 Base URL。但关闭 AMFI 会导致苹果设备完整性校验不通过（`deviceIsInsecure`），**直接破坏 Apple Intelligence 云端私有计算（PCC）并大幅降低整机安全性**，违背本软件的安全底线，因此 **Mac解锁助手绝不内置或引导普通用户采用此方案**。
   - **期待各路大神一起攻克！** 如果你对 macOS `Anvil` / `NetworkServiceProxy` / `GenerativePartnerService`（苹果已在 27.3 底层重构多供应商 `ExternalProviderService`）有深入研究，或发现无需关闭 AMFI/破坏 PCC 的优雅方案，非常欢迎在 **[GitHub Issues](https://github.com/yushu-ing/MacOverseas/issues)** 或直接提交 PR 一起交流共建，解决这个全球 Mac 用户的终极难题！
 
+- **Apple News 能打开，但页面提示「Feed Unavailable（There may be a problem with the server or network）」？**  
+  能打开且未提示「当前地区不可用」说明地区解锁已生效，问题通常出在代理分流漏掉了 Apple News 拉取内容所需的 CloudKit 公开库网关或节点/缓存异常。建议按顺序排查：① 先将代理临时切到 **「全局（Global）+ 美/英/加/澳节点」** 并按 **`⌘Q` 完全退出 News 重开**，快速确认是分流漏规则还是节点问题；② 在规则模式（Clash / Surge / Shadowrocket / OpenWrt PassWall 等）把 **`DOMAIN,gateway.icloud.com`**（精准单域名，不影响国区 `*.icloud.com.cn` 或相册/云盘大流量）、**`ls.apple.com`**、**`news-edge.apple.com`**、**`news-todayconfig-edge.apple.com`**、**`news-client.apple.com`**、**`news-client-search.apple.com`**、**`news-events.apple.com`**、**`news-sports-events.apple.com`**、**`news-assets.apple.com`**、**`news.apple.com`** 与 **`apple.news`** 全部置顶到所有 `Apple DIRECT` / `geosite:apple-cn` / `GEOIP,CN` 之前；③ 若主 iCloud 为国区（`iCloud=CN`）而 App Store 登录美区，请分别检查 **Today** 与 **News+** 页面（付费 **News+** 杂志需美/英/加/澳订阅，并可在 **系统设置 → Apple 账户 → iCloud** 临时关闭 News 同步以排除国区 CloudKit 干扰）；④ 仍报错时彻底退出 News 并清理 `~/Library/Containers/com.apple.news/Data/Library/Caches/`，或更换更纯净的美区原生/住宅节点重试。
 - **系统设置「ChatGPT 扩展」跳转浏览器登录成功后，返回却报「无法登录：登录账户时出现问题」？**  
   浏览器走系统 HTTP 代理所以网页端能登录，但跳回系统设置后由后台扩展进程完成 OAuth 凭证回调（不走普通系统代理），常见原因是未开 TUN、节点走香港/大陆、出口 IP 漂移或默认浏览器回调被拦截。建议按顺序排查：① 代理选干净的**美国 / 日本 / 新加坡**节点并临时切换为 **「全局（Global）+ TUN / 增强模式」**；② 临时把系统默认浏览器设为 **Safari**，并关闭 **iCloud 私密代理**及旧版 Apple MITM；③ 按 **`⌘Q` 完全退出「系统设置」** 重开后再点登录（仍报风控可点软件顶栏 **「纯净度（`⌘K`）」** 换低风险节点；登录绑定成功后即可切回规则模式）；④ 若不想绑定账号，直接开启「使用 ChatGPT」匿名模式同样可用。
 - **海外版 / 日本版 Mac 安装后会动 SIP、装内核扩展或以管理员权限常驻后台吗？**  

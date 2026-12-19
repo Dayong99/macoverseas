@@ -1329,4 +1329,39 @@ test("Apple News enforces US/GB/CA/AU exit region, localizedWebGuideURL routes E
     }
 }
 
+test("Apple News proxy rules include exact gateway.icloud.com and full News API domains without hijacking iCloud CN or non-News scenarios") {
+    let requiredNewsRules = [
+        "DOMAIN,gateway.icloud.com,US-Proxy",
+        "DOMAIN-SUFFIX,ls.apple.com,US-Proxy",
+        "DOMAIN-SUFFIX,news-edge.apple.com,US-Proxy",
+        "DOMAIN-SUFFIX,news-todayconfig-edge.apple.com,US-Proxy",
+        "DOMAIN-SUFFIX,news-client.apple.com,US-Proxy",
+        "DOMAIN-SUFFIX,news-client-search.apple.com,US-Proxy",
+        "DOMAIN-SUFFIX,news-events.apple.com,US-Proxy",
+        "DOMAIN-SUFFIX,news-sports-events.apple.com,US-Proxy",
+        "DOMAIN-SUFFIX,news-assets.apple.com,US-Proxy",
+        "DOMAIN-SUFFIX,news.apple.com,US-Proxy",
+        "DOMAIN-SUFFIX,apple.news,US-Proxy",
+    ]
+    for client in ProxyClientKind.allCases {
+        let out = ProxyRuleGenerator.generate(client: client, scenarios: [.appleNews], proxyGroup: "US-Proxy")
+        for rule in requiredNewsRules {
+            expect(out.contains(rule), "\(client.rawValue) Apple News rules include \(rule)")
+        }
+        expect(!out.contains("DOMAIN-SUFFIX,icloud.com"), "\(client.rawValue) Apple News rules must not wildcard icloud.com")
+        expect(!out.contains("icloud.com.cn"), "\(client.rawValue) Apple News rules must not route Chinese iCloud (.com.cn)")
+    }
+    let aiOnlyOut = ProxyRuleGenerator.generate(client: .clashYAML, scenarios: [.appleIntelligence], proxyGroup: "US-Proxy")
+    expect(!aiOnlyOut.contains("gateway.icloud.com"), "gateway.icloud.com stays scoped to apple_news rules only")
+
+    for lang in AppLanguage.allCases {
+        AppLanguageManager.withLanguage(lang) {
+            let snap = makeSnapshot(locale: "en_US", regionCode: "US", countrydCombined: ["US"], probes: makeProbes(pepGcc: "CN", proxyMode: .tunActive))
+            let ev = ScenarioEvaluator.evaluate(.appleNews, snapshot: snap, probesLoading: false)
+            expect(ev.pitfalls.contains { $0.contains("Feed Unavailable") && $0.contains("gateway.icloud.com") }, "Apple News pitfall mentions Feed Unavailable and gateway.icloud.com in \(lang.rawValue)")
+            expect(ev.checks.contains { ($0.hint ?? "").contains("gateway.icloud.com") }, "Apple News pep/gcc hint mentions gateway.icloud.com in \(lang.rawValue)")
+        }
+    }
+}
+
 print("\(passed) CompanionCore & Swift<->JS parity tests passed.")

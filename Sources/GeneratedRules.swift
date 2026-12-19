@@ -17,7 +17,7 @@ struct RuleSectionSpec: Equatable {
 }
 
 enum SharedRuleCatalog {
-    static let sha256 = "ae84d8a711f74d495ace5860b8d5b314dbec351f7b20f938460e0f3fea160f54"
+    static let sha256 = "f715dcd3b43d2a9b1a88bfe5cea1ca2fe86455178f219c276cec522ec5d654f1"
     static let sections: [RuleSectionSpec] = [
         RuleSectionSpec(
             id: "apple_cdn_direct",
@@ -46,8 +46,15 @@ enum SharedRuleCatalog {
             titleEn: "Apple News & News+",
             scenarios: [ScenarioID(rawValue: "apple_news")!],
             rules: [
+                RuleEntrySpec(type: "DOMAIN", value: "gateway.icloud.com", policy: nil),
                 RuleEntrySpec(type: "DOMAIN-SUFFIX", value: "news-edge.apple.com", policy: nil),
+                RuleEntrySpec(type: "DOMAIN-SUFFIX", value: "news-todayconfig-edge.apple.com", policy: nil),
+                RuleEntrySpec(type: "DOMAIN-SUFFIX", value: "news-client.apple.com", policy: nil),
+                RuleEntrySpec(type: "DOMAIN-SUFFIX", value: "news-client-search.apple.com", policy: nil),
                 RuleEntrySpec(type: "DOMAIN-SUFFIX", value: "news-events.apple.com", policy: nil),
+                RuleEntrySpec(type: "DOMAIN-SUFFIX", value: "news-sports-events.apple.com", policy: nil),
+                RuleEntrySpec(type: "DOMAIN-SUFFIX", value: "news-assets.apple.com", policy: nil),
+                RuleEntrySpec(type: "DOMAIN-SUFFIX", value: "news.apple.com", policy: nil),
                 RuleEntrySpec(type: "DOMAIN-SUFFIX", value: "apple.news", policy: nil),
             ]
         ),

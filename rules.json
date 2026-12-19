@@ -28,8 +28,15 @@
       "titleEn": "Apple News & News+",
       "scenarios": ["apple_news"],
       "rules": [
+        { "type": "DOMAIN", "value": "gateway.icloud.com" },
         { "type": "DOMAIN-SUFFIX", "value": "news-edge.apple.com" },
+        { "type": "DOMAIN-SUFFIX", "value": "news-todayconfig-edge.apple.com" },
+        { "type": "DOMAIN-SUFFIX", "value": "news-client.apple.com" },
+        { "type": "DOMAIN-SUFFIX", "value": "news-client-search.apple.com" },
         { "type": "DOMAIN-SUFFIX", "value": "news-events.apple.com" },
+        { "type": "DOMAIN-SUFFIX", "value": "news-sports-events.apple.com" },
+        { "type": "DOMAIN-SUFFIX", "value": "news-assets.apple.com" },
+        { "type": "DOMAIN-SUFFIX", "value": "news.apple.com" },
         { "type": "DOMAIN-SUFFIX", "value": "apple.news" }
       ]
     },
