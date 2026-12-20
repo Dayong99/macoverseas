@@ -26,7 +26,7 @@ Universal 2 (Apple Silicon & Intel) · Requires macOS 13+ (Liquid Glass enabled 
 </p>
 
 <p>
-  <a href="https://github.com/yushu-ing/MacOverseas/releases/download/v1.3.1/MacOverseas-1.3.1-macOS-Universal.dmg"><img src="assets/btn-download.png" alt="Download Latest Release v1.3.1 (Universal 2 DMG)" width="368" /></a>
+  <a href="https://github.com/yushu-ing/MacOverseas/releases/download/v1.3.1/MacOverseas-1.3.1-macOS-Universal.dmg"><img src="assets/btn-download-en.png" alt="Download Latest Release v1.3.1 (Universal 2 DMG)" width="368" /></a>
 </p>
 
 [📦 All Releases / ZIP](https://github.com/yushu-ing/MacOverseas/releases) · [🌍 Who Is It For?](#who-is-macoverseas-for) · [✨ 8 Scenarios](#8-launchpad-scenarios--one-click-restore) · [🚀 Quick Start](#quick-start) · [🛡 Permissions & Privacy](#permissions-risks-and-privacy) · [💬 Feedback](#feedback-and-community)

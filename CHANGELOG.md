@@ -5,7 +5,7 @@ All notable changes to **Mac解锁助手（MacOverseas）** are documented in th
 ## [1.3.1] - 2026-12-20
 
 ### 更新内容
-- **正式发布 `v1.3.1`（build 9）维护与社区共建版本**：升级 `Info.plist` 与 `Sources/NetworkProber.swift` 至 `1.3.1`（build `9`），同步中/日/英三语 `README` 版本徽章、Universal 2 DMG 下载直链与 SHA-256 校验命令。
+- **正式发布 `v1.3.1`（build 9）维护与社区共建版本**：升级 `Info.plist` 与 `Sources/NetworkProber.swift` 至 `1.3.1`（build `9`），新增 `Tools/make-download-btn.swift` 自动读取 `Info.plist` 生成中/日/英三语液态玻璃下载主按钮（`assets/btn-download{,-ja,-en}.png`），并同步三语 `README` 版本徽章、Universal 2 DMG 下载直链与 SHA-256 校验命令。
 - **修复千问桥接（Siri 使用任何模型）流式先输出开场白后静默吞掉 `generate_image` 画图调用的问题并加固防重与容错（PR #19，感谢 `@BillWGong`）**：
   - 在 `QwenBridgeOrchestrator.handleStreaming` 的 `didStream` 分支保留已流出的文本项（item 0），按序追加 `image_generator_call`（item 1）与图片消息项（item 2），不再因模型先输出简短开场白而丢弃画图调用；抽取共用帧构造器 `imageCallFrames` / `imageMessageFrames` 与 `generateImageForToolCall` 保持批量与流式路径完全一致。
   - **合入后二次加固**：当 `generate_image` 未显式传入 `caption` 或与已流出开场白相同时，图片消息项 `content` 留空避免 Siri 重复展示两遍开场白（会话记忆完整保留开场白与 `imageRef`）；复用已计算 `summary`；加固 OpenAI Chat 流式分片省略 `index` 时的 `tool_calls` 参数拼接；补齐 `7(e)` / `7(f)` / `7(g)` 实时环回 TLS 回归测试（含去重与画图失败分支）。
@@ -19,7 +19,7 @@ All notable changes to **Mac解锁助手（MacOverseas）** are documented in th
 - **三语 README 顶部新增千问桥接公开测试版提示 & 记录 Loop 运维错题本条目 `L-008`（PR #24）**：三语 `README` 首行新增公开测试版 `[!IMPORTANT]` 横幅；`.agent/LESSONS.md` 沉淀 `L-008`（强制 `--no-track` + 显式 `HEAD:refs/heads/loop/<slug>` 推送防线）。
 
 ### 修改内容
-- `Info.plist`、`Sources/NetworkProber.swift`、`README.md`、`README.ja.md`、`README.en.md`、`CHANGELOG.md`：升级版本号至 `1.3.1`（build `9`）并同步三语下载链接与校验命令。
+- `Info.plist`、`Sources/NetworkProber.swift`、`Tools/make-download-btn.swift`、`assets/btn-download{,-ja,-en}.png`、`README.md`、`README.ja.md`、`README.en.md`、`CHANGELOG.md`、`.agent/LESSONS.md`：升级版本号至 `1.3.1`（build `9`）、自动重渲三语 `v1.3.1` 下载按钮图、同步三语下载链接与校验命令，并在 `L-003` 记录发版按钮图防漏检查。
 - `Helper/QwenBridgeProtocol.swift`、`Helper/QwenBridgeServer.swift`、`Helper/QwenBridgeLLM.swift`、`Tests/QwenBridgeTests.swift`（`HIGH-RISK`）：流式开场白后追加 `image_generator_call` 与图片消息帧、缺省/重复 `caption` 去重、OpenAI Chat 流式缺 `index` 工具调用参数拼接容错及 `7(e)`/`7(f)`/`7(g)` 实时环回 TLS 回归测试。
 - `Sources/CompanionCore.swift`、`Sources/LaunchpadLogic.swift`、`Sources/main.swift`、`docs/engine.js`、`docs/app.js`、`docs/index.html`、`docs/style.css`、`Tests/main.swift`、`Tests/LaunchpadTests.swift`：`ProxyRuleGenerator.preview` 与 `docs/engine.js` 移除空选择隐式导出、`showProxyRules()` 按功能只读预览弹窗与芯片默认选中、CDN 直连 AI 指令收窄并附带客户端名、520 组 Swift↔JS 逐字节校验与三语零截断像素单测。
 - `rules.json`、`Sources/GeneratedRules.swift`、`docs/rules.generated.js`、`Sources/CompanionCore.swift`、`README*.md`、`Tests/main.swift`：补齐 `apple_news` 分组精准 `DOMAIN,gateway.icloud.com` 与完整 News API 域名及三语提示/FAQ/单测。

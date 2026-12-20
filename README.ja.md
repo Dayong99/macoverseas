@@ -27,7 +27,7 @@ Apple シリコン（M シリーズ）＆ Intel Mac 両対応 · macOS 13 以降
 </p>
 
 <p>
-  <a href="https://github.com/yushu-ing/MacOverseas/releases/download/v1.3.1/MacOverseas-1.3.1-macOS-Universal.dmg"><img src="assets/btn-download.png" alt="最新リリース v1.3.1 をダウンロード (Universal 2 DMG)" width="368" /></a>
+  <a href="https://github.com/yushu-ing/MacOverseas/releases/download/v1.3.1/MacOverseas-1.3.1-macOS-Universal.dmg"><img src="assets/btn-download-ja.png" alt="最新リリース v1.3.1 をダウンロード (Universal 2 DMG)" width="368" /></a>
 </p>
 
 <br />
