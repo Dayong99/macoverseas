@@ -2,6 +2,20 @@
 
 All notable changes to **Mac解锁助手（MacOverseas）** are documented in this file.
 
+## [Unreleased]
+
+### 更新内容
+- **升级维护 Loop 1 / Loop 2 放权边界为「分级半自动 · 疑问直回」**：依据维护者授权，允许 Loop 1 对明确的 GitHub Issue 使用疑问/排障求助直接 `gh issue comment` 回复，允许 Loop 2 通过官方机器人 `@yushubot` 浏览器会话对明确 X 疑问即时回复，并内置防重查核、单轮最多 2 条/间隔 ≥30 秒节流及遇 `/account/access` / Cloudflare 验证立即停手转草稿护栏；代码修复（Draft PR）、PR 合并/关闭、Issue 关闭与公开发版仍保持严格人工审批。
+
+### 修改内容
+- `AGENTS.md`、`Tools/loop/README.md`、`CHANGELOG.md`：同步第 5 节分级放权边界与三 Loop 职责说明。
+
+### 原因与踩坑
+- 社区提问高峰期人工逐条点审延迟偏高，且 `@yushubot` 新号在 Graduated Access 阶段若短时间连发多条回复易触发 X `/account/access` Cloudflare 安全验证；将疑问答复放权为即时直回并加入单轮限流与遇验证即停护栏，兼顾响应速度与账号安全。
+
+### 验证方式
+- 核查 `git diff` 确认仅更新协作规范与 Loop 文档（无敏感信息、无业务逻辑改动），并实测完成 GitHub Issue #25 即时答复与 Loop 1/2 定时任务同步校验。
+
 ## [1.3.1] - 2026-12-20
 
 ### 更新内容

@@ -73,16 +73,24 @@ SKIP_DMG_LAYOUT=1 bash Tools/package.sh /tmp/MacOverseas-pkg-verify
 
 ---
 
-## 5. 自动化 Loop 放权边界（当前阶段：初期保守半自动）
+## 5. 自动化 Loop 放权边界（当前阶段：分级半自动 · 疑问直回，代码与发版仍人工审批）
 
-在维护者明确书面切换至更高放权档位前，所有自动化 Loop 必须**无条件遵守**以下禁令：
+依据维护者书面授权（2026-12-20），Loop 1 与 Loop 2 实行 **「用户疑问即时回复、代码/PR/发版严格人工审批」** 的分级放权：
 
-1. **严禁自动合并或关闭 PR**（禁止 `gh pr merge`、`gh pr close`）。
-2. **严禁自动关闭或评论 Issue**（禁止 `gh issue close`、`gh issue comment`、`gh pr comment`）。
-3. **严禁自动推送 `main` 分支**（禁止 `git push origin main`；所有代码修改一律落在独立分支 `loop/<type>-<id>-<slug>` 并创建 **Draft PR**）。
-4. **严禁自动发布公开 GitHub Release**（如需发版，只允许准备版本号改动分支、更新 `CHANGELOG.md` 草案并在通知中给出发布清单）。
-5. **严禁自动在 X / 社媒公开发帖或回复**（禁止 `opencli twitter reply` / `post`）。
-6. **所有对外沟通一律落盘为草稿**（保存至本机 `~/.yushu/macoverseas-loop/drafts/`），并通过邮件或飞书推送简明汇总，由维护者审阅后一键确认执行。
+1. **已放权：用户疑问即时回复（GitHub Issue & X `@yushubot`）**：
+   - **GitHub Issues（Loop 1）**：遇到明确的用户使用疑问、兼容性咨询、排障求助或未复现 Bug 礼貌追问，在核实仓库代码/文档事实且确认该轮尚未回复后，可直接调用 `gh issue comment <num> -R yushu-ing/MacOverseas` 立即公开回复，并将回复全文与评论链接同步归档至本机 `~/.yushu/macoverseas-loop/drafts/github/` 与通知邮件。
+   - **X / Twitter（Loop 2，仅限官方机器人 `@yushubot`）**：遇到明确的用户疑问/咨询/故障追问，可经由登录 `@yushubot` 的浏览器会话立即公开回复（必须带真实 `@author`、严格 ≤ 280 加权字符、基于仓库事实，回复后记录至本机 `~/.yushu/xbot-mail/reply-history.jsonl` 并邮件同步）。
+   - **防重 / 防风控 / 防绕过硬护栏**：
+     - 回复前必查历史记录与原帖最新评论，严禁重复回复；若维护者个人号（`@xiaoyuboi` / `Chuupiayi`）已完整答复则跳过。
+     - `@yushubot` 新号/Graduated Access 阶段单轮巡检最多直发 **2 条**、间隔 ≥ 30 秒，超出部分转草稿待后续轮次或人工发出。
+     - 一旦遇到 `x.com/account/access`、Cloudflare Turnstile、Arkose、CAPTCHA 或限流提示，**严禁点击/等待绕过或重试**，必须立刻停止 X 发送、落盘草稿并邮件通知维护者人工完成验证。
+     - 严禁调用 `opencli twitter reply/post/quote`，严禁使用任何非 `@yushubot` 账号发 X 回复；机场广告、商务合作、争议性纠纷或把握不准的边界判断一律降级为仅落盘草稿不自动回复。
+2. **仍严格禁止（必须人工审批）**：
+   - **严禁自动合并、关闭或公开评论 PR**（禁止 `gh pr merge`、`gh pr close`、`gh pr comment`）。
+   - **严禁自动关闭 Issue**（禁止 `gh issue close`，仅允许评论答疑）。
+   - **严禁自动推送 `main` 分支**（禁止 `git push origin main`；所有代码修改一律落在独立分支 `loop/<type>-<id>-<slug>`（`--no-track`）并创建 **Draft PR**）。
+   - **严禁自动发布公开 GitHub Release**（如需发版，只允许准备版本号改动分支、更新 `CHANGELOG.md` 草案并在通知中给出发布清单）。
+   - **严禁自动在 X 发布原创主帖、转推或引用推文**（仅限针对用户疑问的 `@yushubot` 直接回复）。
 
 ---
 
