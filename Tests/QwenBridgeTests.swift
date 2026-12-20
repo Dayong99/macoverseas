@@ -826,6 +826,22 @@ qTest("7. Real-time streaming SSE, LiveTextFilter <think> stripping, tool-call d
         config: liveCfg,
         streamingChatExecutor: { _, _, messages, allowImg, _, onDelta in
             let lastText = messages.last?.parts.compactMap(\.textValue).joined(separator: " ") ?? ""
+            if allowImg && lastText.contains("先聊无副标出图") {
+                onDelta("马上为你画一张。")
+                return QwenLLMReply(
+                    text: "马上为你画一张。",
+                    toolCalls: [QwenToolCall(name: "generate_image", arguments: ["prompt": "mountain sunrise"])],
+                    citations: []
+                )
+            }
+            if allowImg && lastText.contains("先聊画图失败") {
+                onDelta("好的，开始画图。")
+                return QwenLLMReply(
+                    text: "好的，开始画图。",
+                    toolCalls: [QwenToolCall(name: "generate_image", arguments: ["prompt": "FAIL_IMAGE"])],
+                    citations: []
+                )
+            }
             if allowImg && lastText.contains("先聊再出图") {
                 onDelta("好的，")
                 onDelta("这就为你出图。")
@@ -851,7 +867,12 @@ qTest("7. Real-time streaming SSE, LiveTextFilter <think> stripping, tool-call d
                 citations: [QwenURLCitation(url: "https://example.com", title: "Example", index: 0)]
             )
         },
-        imageExecutor: { _, _, _ in samplePNG1x1 }
+        imageExecutor: { _, prompt, _ in
+            if prompt == "FAIL_IMAGE" {
+                throw QwenUpstreamError(statusCode: 503, message: "绘图配额不足")
+            }
+            return samplePNG1x1
+        }
     )
     let streamServer = QwenBridgeTLSServer(identity: loadedIdentity, orchestrator: streamOrchestrator)
     try streamServer.start(port: 0, bindIPv6: false)
@@ -895,6 +916,36 @@ qTest("7. Real-time streaming SSE, LiveTextFilter <think> stripping, tool-call d
         qExpect(output.count == 3 && (output[1]["type"] as? String) == "image_generator_call" && (output[2]["type"] as? String) == "message", "completed response must keep the streamed text item and append image call/message items")
     }
     qExpect(doneOutputCount == 3, "session.response.done must include all 3 items (got \(doneOutputCount))")
+
+    // (f) Preamble streamed before generate_image WITHOUT explicit caption must NOT duplicate preamble in item 2
+    let p2Body = #"{"input":[{"type":"message","message":{"role":"user","content":"先聊无副标出图：日出"}}]}"#
+    let p2Req = "POST /v1/sessions/responses HTTP/1.1\r\nHost: prod-yabuli.qianwen.com\r\nContent-Length: \(p2Body.utf8.count)\r\n\r\n\(p2Body)"
+    let p2Res = try runLiveTLSRequest(port: streamServer.boundPort, sniHost: "prod-yabuli.qianwen.com", caCert: loadedCACert, rawHTTPRequest: p2Req)
+    let p2SSE = String(decoding: p2Res.body, as: UTF8.self)
+    qExpect(p2Res.statusCode == 200 && p2SSE.contains("马上为你画一张。") && p2SSE.contains("image_generator_image"), "omitted caption after preamble must still emit preamble and image")
+    var p2Item2Content: String?
+    if let doneLine = p2SSE.components(separatedBy: "\n").first(where: { $0.hasPrefix("data: ") && $0.contains("\"session.response.done\"") }),
+       let payload = try? JSONSerialization.jsonObject(with: Data(doneLine.dropFirst(6).utf8)) as? [String: Any],
+       let done = payload["session.response.done"] as? [String: Any],
+       let choices = done["choices"] as? [[String: Any]],
+       let output = choices.first?["output"] as? [[String: Any]],
+       output.count == 3,
+       let msg2 = output[2]["message"] as? [String: Any],
+       let contents = msg2["content"] as? [[String: Any]],
+       contents.count >= 2,
+       let textObj = contents[1]["text"] as? [String: Any],
+       let jsonStr = textObj["value"] as? String,
+       let inner = try? JSONSerialization.jsonObject(with: Data(jsonStr.utf8)) as? [String: Any] {
+        p2Item2Content = inner["content"] as? String
+    }
+    qExpect(p2Item2Content == "", "item 2 content must stay empty when generate_image omits caption to avoid duplicating streamed preamble (got \(String(describing: p2Item2Content)))")
+
+    // (g) Image generation error after streamed preamble must append error cleanly and close 1-item response
+    let pErrBody = #"{"input":[{"type":"message","message":{"role":"user","content":"先聊画图失败"}}]}"#
+    let pErrReq = "POST /v1/sessions/responses HTTP/1.1\r\nHost: prod-yabuli.qianwen.com\r\nContent-Length: \(pErrBody.utf8.count)\r\n\r\n\(pErrBody)"
+    let pErrRes = try runLiveTLSRequest(port: streamServer.boundPort, sniHost: "prod-yabuli.qianwen.com", caCert: loadedCACert, rawHTTPRequest: pErrReq)
+    let pErrSSE = String(decoding: pErrRes.body, as: UTF8.self)
+    qExpect(pErrRes.statusCode == 200 && pErrSSE.contains("好的，开始画图。") && pErrSSE.contains("画图失败：绘图配额不足") && pErrSSE.contains("session.response.done"), "image error after streamed preamble must append error and close SSE cleanly")
 }
 
 // MARK: - 8. Cloudflare RFC 7807 / HTML Error Formatting & Transient 502/503/504 Auto-Retry

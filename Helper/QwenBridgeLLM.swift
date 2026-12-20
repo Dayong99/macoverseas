@@ -836,10 +836,18 @@ enum QwenBridgeLLMClient {
                 }
                 if let calls = delta["tool_calls"] as? [[String: Any]] {
                     for call in calls {
-                        let idx = (call["index"] as? Int) ?? openAIToolCalls.count
                         let fn = call["function"] as? [String: Any]
+                        let fnName = (fn?["name"] as? String) ?? ""
+                        let idx: Int
+                        if let explicit = call["index"] as? Int {
+                            idx = explicit
+                        } else if fnName.isEmpty, let latest = openAIToolCalls.keys.max() {
+                            idx = latest
+                        } else {
+                            idx = openAIToolCalls.count
+                        }
                         var cur = openAIToolCalls[idx] ?? ("", "")
-                        if let n = fn?["name"] as? String, !n.isEmpty { cur.name = n }
+                        if !fnName.isEmpty { cur.name = fnName }
                         if let a = fn?["arguments"] as? String, !a.isEmpty { cur.args += a }
                         openAIToolCalls[idx] = cur
                     }

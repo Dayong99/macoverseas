@@ -1112,7 +1112,20 @@ final class QwenBridgeOrchestrator {
                             fullMessages: fullMessages,
                             config: cfg
                         )
-                        sessions.remember(sessionID: sessionID, messages: fullMessages + [QwenMessage(role: "assistant", parts: [.text(prepared.caption), .imageRef(id: prepared.stored.id, mime: prepared.stored.mime)])])
+                        let appendedCaption: String = {
+                            guard let explicit = prepared.explicitCaption, explicit != finalMemoryText else { return "" }
+                            return explicit
+                        }()
+                        let memoryText: String = {
+                            if !finalMemoryText.isEmpty && !appendedCaption.isEmpty {
+                                return "\(finalMemoryText)\n\(appendedCaption)"
+                            }
+                            return finalMemoryText.isEmpty ? prepared.caption : finalMemoryText
+                        }()
+                        sessions.remember(
+                            sessionID: sessionID,
+                            messages: fullMessages + [QwenMessage(role: "assistant", parts: [.text(memoryText), .imageRef(id: prepared.stored.id, mime: prepared.stored.mime)])]
+                        )
                         let tail = sseStream.closingFramesWithAppendedImage(
                             trailingMembers: QwenProtocol.siriTextTrailingMembers(summary: summary),
                             citations: reply.citations,
@@ -1120,8 +1133,8 @@ final class QwenBridgeOrchestrator {
                             width: prepared.stored.width,
                             height: prepared.stored.height,
                             prompt: prepared.prompt,
-                            caption: prepared.caption,
-                            summary: QwenProtocol.deriveSummary(from: fullMessages)
+                            caption: appendedCaption,
+                            summary: summary
                         )
                         writeChunk(Data(tail.utf8))
                         return
@@ -1313,18 +1326,19 @@ final class QwenBridgeOrchestrator {
         replyText: String,
         fullMessages: [QwenMessage],
         config cfg: QwenBridgeConfig
-    ) throws -> (prompt: String, caption: String, stored: QwenStoredImage) {
+    ) throws -> (prompt: String, explicitCaption: String?, caption: String, stored: QwenStoredImage) {
         let prompt = ((call.arguments["prompt"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)).flatMap { $0.isEmpty ? nil : $0 }
             ?? QwenProtocol.deriveUserText(from: fullMessages)
-        let caption = ((call.arguments["caption"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)).flatMap { $0.isEmpty ? nil : $0 }
-            ?? (replyText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? prompt : replyText.trimmingCharacters(in: .whitespacesAndNewlines))
+        let explicitCaption = ((call.arguments["caption"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)).flatMap { $0.isEmpty ? nil : $0 }
+        let trimmedReply = replyText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let caption = explicitCaption ?? (trimmedReply.isEmpty ? prompt : trimmedReply)
         let useRefs = (call.arguments["use_input_images"] as? Bool) ?? false
         let refImages = useRefs ? collectReferenceImages(from: fullMessages) : []
         let rawBytes = try imageExecutor(cfg, prompt, refImages)
         guard let stored = images.store(data: rawBytes) else {
             throw QwenImageToolError.unsupportedImage
         }
-        return (prompt, caption, stored)
+        return (prompt, explicitCaption, caption, stored)
     }
 
     private func handleImageToolCall(
