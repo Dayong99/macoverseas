@@ -26,12 +26,12 @@
 - **根因**：顶栏增加「问题反馈」与「中/日」液态玻璃胶囊后，沿用旧窗口宽度会导致红绿灯与多枚胶囊拥挤或文本截断；仅改默认尺寸还不够，老用户已持久化的 window frame 也会继续截断。
 - **防线**：凡改动顶栏控件数量或文案长度，必须核验最小窗体宽度（当前 `700×396`）并在启动迁移逻辑中纠正老用户已存窗体尺寸，同时在 `LaunchpadTests` 覆盖双语全胶囊像素宽度零截断断言。
 
-### L-003 · 发版前后必须核验 README 下载链接、Info.plist 版本与 Release 3 份附件一致性
+### L-003 · 发版前后必须核验 README 下载链接、下载按钮图、Info.plist 版本与 Release 3 份附件一致性
 - **category**: `release-consistency`
 - **status**: `watching`
-- **occurrences**: `["2026-12-17"]`（1/3）
-- **根因**：仓库文档先行指向 `/releases` 或新版本号而未同步执行 `Tools/package.sh` 并上传 Release 附件，会导致用户点击首页下载按钮看到空页面或 404。
-- **防线**：发版前必须同步检查 `Info.plist`（`CFBundleShortVersionString`）、`README.md` 顶部按钮直链、3 份附件（`.dmg` / `.zip` / `SHA256.txt`）及 `CHANGELOG.md` 一一对应。
+- **occurrences**: `["2026-12-17", "2026-12-20"]`（2/3）
+- **根因**：仓库文档先行指向 `/releases` 或新版本号而未同步执行 `Tools/package.sh` 上传附件，或升版后漏掉重新生成首页下载主按钮图（`assets/btn-download*.png`，导致 `v1.3.0`/`v1.3.1` 页面一度仍显示旧版 `v1.2.3` 按钮图）。
+- **防线**：发版前必须运行 `swift Tools/make-download-btn.swift` 从 `Info.plist` 自动重渲三语下载按钮图（`assets/btn-download{,-ja,-en}.png`），并同步核验 `Info.plist`（`CFBundleShortVersionString`）、三语 `README` 下载直链与按钮图、3 份 Release 附件（`.dmg` / `.zip` / `SHA256.txt`）及 `CHANGELOG.md` 一一对应。
 
 ### L-004 · X（Twitter）全站搜索短时间连发会立即触发 HTTP 429 限流
 - **category**: `loop-ops`
@@ -60,3 +60,10 @@
 - **occurrences**: `["2026-12-18"]`（1/3）
 - **根因**：功能快速迭代（如 `4×2` 首页改版、快捷键 `⌘8→⌘0`、新增 `QwenBridge` 提权与外连端点）后，容易遗留旧版未引用的 UI 类死代码（如 `Sources/GlassUI.swift` 遗留 6 个旧控件类共 424 行）及 `README.md` / `README.ja.md` 权限边界、外部端点披露与旧快捷键漂移。
 - **防线**：凡引入新提权路径、外部网络端点或改版 UI/快捷键，合并前须同步核对中/日/英三份 README 的权限边界与隐私披露章节（对齐 `AGENTS.md` §1.4），并在 Loop 3 每日巡检中扫描零引用死代码及时清理。
+
+### L-008 · 自动化 Loop 切分支必须加 `--no-track` 并显式推送 `HEAD:refs/heads/loop/<slug>` 防止误推 `origin/main`
+- **category**: `loop-ops`
+- **status**: `watching`
+- **occurrences**: `["2026-12-19"]`（1/3）
+- **根因**：当本地 Git 仓库配置了 `push.default = upstream` 时，若自动化 Loop 从 `origin/main` 切出 `loop/*` 分支未显式加 `--no-track`，新分支会自动绑定 `origin/main` 为上游；随后执行隐式 `git push` 或 `git push origin HEAD` 会直接将提交推上 `origin/main`，触发 `AGENTS.md` §5 严禁自动推送主干的半自动红线。
+- **防线**：自动化 Loop 创建分支或临时 worktree 一律使用 `git worktree add --no-track -b loop/<slug> <dir> origin/main`（或 `git checkout --no-track -b ...`），推送前核验无 `origin/main` 上游跟踪并始终使用显式完整 refspec `git push -u origin HEAD:refs/heads/loop/<slug>`，推送后复核 `origin/main` 指针未变动。

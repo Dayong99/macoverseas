@@ -2,24 +2,36 @@
 
 All notable changes to **Mac解锁助手（MacOverseas）** are documented in this file.
 
-## [Unreleased]
+## [1.3.1] - 2026-12-20
 
 ### 更新内容
+- **正式发布 `v1.3.1`（build 9）维护与社区共建版本**：升级 `Info.plist` 与 `Sources/NetworkProber.swift` 至 `1.3.1`（build `9`），新增 `Tools/make-download-btn.swift` 自动读取 `Info.plist` 生成中/日/英三语液态玻璃下载主按钮（`assets/btn-download{,-ja,-en}.png`），并同步三语 `README` 版本徽章、Universal 2 DMG 下载直链与 SHA-256 校验命令。
+- **修复千问桥接（Siri 使用任何模型）流式先输出开场白后静默吞掉 `generate_image` 画图调用的问题并加固防重与容错（PR #19，感谢 `@BillWGong`）**：
+  - 在 `QwenBridgeOrchestrator.handleStreaming` 的 `didStream` 分支保留已流出的文本项（item 0），按序追加 `image_generator_call`（item 1）与图片消息项（item 2），不再因模型先输出简短开场白而丢弃画图调用；抽取共用帧构造器 `imageCallFrames` / `imageMessageFrames` 与 `generateImageForToolCall` 保持批量与流式路径完全一致。
+  - **合入后二次加固**：当 `generate_image` 未显式传入 `caption` 或与已流出开场白相同时，图片消息项 `content` 留空避免 Siri 重复展示两遍开场白（会话记忆完整保留开场白与 `imageRef`）；复用已计算 `summary`；加固 OpenAI Chat 流式分片省略 `index` 时的 `tool_calls` 参数拼接；补齐 `7(e)` / `7(f)` / `7(g)` 实时环回 TLS 回归测试（含去重与画图失败分支）。
+- **新增「更多 (…) → 代理规则…」按功能只读预览与纯规则一键复制，修复空选择导出全部规则与 13% 卡顿 AI 指令扩权（PR #23，Refs #21，感谢 `@kieranlien`）**：
+  - **纯规则只读预览弹窗**：将原「进阶：手动代理规则」4 项子菜单收敛为单一「代理规则…」弹窗，彻底修复旧版复制规则时将纯文本「使用说明：」混入剪贴板导致代理配置语法报错的缺陷；支持按当前代理待办、单项解锁功能或全部规则切换 4 种客户端格式并「仅复制规则」。
+  - **合入前体验与边界优化**：无代理待办时不再默认选中置灰禁用项，改为按芯片智能直达首个适用功能（Apple Silicon 默认 `Apple 智能`、Intel 默认 `Apple News`），无进程规则时不展示冗余 `0 条进程`；保留网页版面向新手的 Clash Verge / Surge 粘贴指引并修正 `ai-prompt-hint` 显隐与品牌名空格；保持与第三方代理客户端 100% 只读解耦（不自动改写或合并用户配置）。
+  - **空选择与 CDN 直连收窄**：Swift `ProxyRuleGenerator` 与 `docs/engine.js` 同步移除空集合回退导出全部规则的隐式行为（新增 520 组 Swift↔JS 全子集逐字节比对）；13% 卡顿弹窗「让 AI 帮我配好直连规则」收窄为仅处理 `DOMAIN-SUFFIX,cdn-apple.com,DIRECT` 并附带已检测代理客户端名。
 - **补齐 Apple News / News+ 分流规则中的 CloudKit 网关（`DOMAIN,gateway.icloud.com`）与完整 News API 域名，修复「App 能打开但提示 `Feed Unavailable`」的分流规则缺口（Refs #20）**：
   - 在共享规则 SSOT `rules.json` 的 `apple_news` 分组补充精准单域名 `DOMAIN,gateway.icloud.com`（不匹配国区 `*.icloud.com.cn` 与相册/云盘大流量）以及 `news-todayconfig-edge.apple.com`、`news-client.apple.com`、`news-client-search.apple.com`、`news-sports-events.apple.com`、`news-assets.apple.com`、`news.apple.com`，并通过 `Tools/sync-rules.py` 同步至 `Sources/GeneratedRules.swift` 与 `docs/rules.generated.js`。
   - 在不增加任何 UI 控件与弹窗高度的前提下，精炼替换 `ScenarioEvaluator.evaluateAppleNews` 两处三语提示短句以点出 `gateway.icloud.com` 与 `Feed Unavailable`，并在中/英/日三语 `README` 折叠 FAQ 补齐 `Feed Unavailable` 完整排障指引。
+- **三语 README 顶部新增千问桥接公开测试版提示 & 记录 Loop 运维错题本条目 `L-008`（PR #24）**：三语 `README` 首行新增公开测试版 `[!IMPORTANT]` 横幅；`.agent/LESSONS.md` 沉淀 `L-008`（强制 `--no-track` + 显式 `HEAD:refs/heads/loop/<slug>` 推送防线）。
 
 ### 修改内容
-- `rules.json`、`Sources/GeneratedRules.swift`、`docs/rules.generated.js`：补齐 `apple_news` 分组精准 `DOMAIN,gateway.icloud.com` 与完整 Apple News API/CDN 域名并同步 SSOT。
-- `Sources/CompanionCore.swift`：等长精炼替换 `evaluateAppleNews` 的 `pep/gcc` 提示与 `Feed Unavailable` 排障短句（三语）。
-- `README.md`、`README.en.md`、`README.ja.md`：在折叠 FAQ 新增 Apple News `Feed Unavailable` 排障条目（三语）。
-- `Tests/main.swift`：新增 Apple News 分流规则完整性（含精确 `DOMAIN,gateway.icloud.com`、不劫持 `icloud.com.cn`/非 News 场景）与三语提示回归单测。
+- `Info.plist`、`Sources/NetworkProber.swift`、`Tools/make-download-btn.swift`、`assets/btn-download{,-ja,-en}.png`、`README.md`、`README.ja.md`、`README.en.md`、`CHANGELOG.md`、`.agent/LESSONS.md`：升级版本号至 `1.3.1`（build `9`）、自动重渲三语 `v1.3.1` 下载按钮图、同步三语下载链接与校验命令，并在 `L-003` 记录发版按钮图防漏检查。
+- `Helper/QwenBridgeProtocol.swift`、`Helper/QwenBridgeServer.swift`、`Helper/QwenBridgeLLM.swift`、`Tests/QwenBridgeTests.swift`（`HIGH-RISK`）：流式开场白后追加 `image_generator_call` 与图片消息帧、缺省/重复 `caption` 去重、OpenAI Chat 流式缺 `index` 工具调用参数拼接容错及 `7(e)`/`7(f)`/`7(g)` 实时环回 TLS 回归测试。
+- `Sources/CompanionCore.swift`、`Sources/LaunchpadLogic.swift`、`Sources/main.swift`、`docs/engine.js`、`docs/app.js`、`docs/index.html`、`docs/style.css`、`Tests/main.swift`、`Tests/LaunchpadTests.swift`：`ProxyRuleGenerator.preview` 与 `docs/engine.js` 移除空选择隐式导出、`showProxyRules()` 按功能只读预览弹窗与芯片默认选中、CDN 直连 AI 指令收窄并附带客户端名、520 组 Swift↔JS 逐字节校验与三语零截断像素单测。
+- `rules.json`、`Sources/GeneratedRules.swift`、`docs/rules.generated.js`、`Sources/CompanionCore.swift`、`README*.md`、`Tests/main.swift`：补齐 `apple_news` 分组精准 `DOMAIN,gateway.icloud.com` 与完整 News API 域名及三语提示/FAQ/单测。
+- `.agent/LESSONS.md`：新增 `L-008`（`loop-ops`，1/3）。
 
 ### 原因与踩坑
-- 外部社区 Issue #20 反馈：外版 Mac（`ZP/A`）美区 `AppleLocale=en_US`、`countryd=US`、`pep/gcc=US` 全部绿灯，Apple News 能正常打开进入界面，但页面提示 `Feed Unavailable — There may be a problem with the server or network. Please try again later.`。核查 `/System/Applications/News.app` 签名权限（CloudKit `com.apple.news.public`）、DNS CNAME（`gateway.icloud.com` / `news-edge.apple.com` / `news-todayconfig-edge.apple.com` 共用 `fe2.apple-dns.net` 边缘集群）及仓库 `rules.json` 确认：`rules.json` 原仅收录 `news-edge` / `news-events` / `apple.news` 3 个域名，缺失 `gateway.icloud.com` 与 `news-client` / `news-todayconfig-edge` / `news-client-search` / `news-assets` 等关键端点，导致在软路由/规则模式下这些请求落入 `Apple DIRECT` 直连从而拉取 Feed 失败。
+- **流式开场白与 `caption` 重复**：Claude / DeepSeek / 部分中转模型在触发 `generate_image` 前常先流式输出简短开场白，导致 `didStream == true` 提前封口丢弃工具调用；同时若模型未单独传 `caption`，回退使用 `replyText` 会让开场白在 item 0 与 item 2 重复出现，合并时顺手完成了去重与失败分支回归测试。
+- **社区 PR 品味与边界二次校准**：PR #23 修复了 3 个真实痛点（纯文本说明混入复制规则、空选择隐式导出全量规则、CDN AI 指令扩权），但原稿存在三语 README 置顶喧宾夺主、删减网页版小白粘贴指引、无待办时默认选中禁用态下拉项等瑕疵；合并前逐项修正并明确守住「只读代理参考、绝不自动改写用户代理配置」边界。
+- **Issue #20 `Feed Unavailable`**：外版 Mac 美区环境全绿但规则模式缺少 `gateway.icloud.com` 与 `news-todayconfig-edge` 等端点导致落入 Apple 直连失败，已按精准单域名补齐 SSOT。
 
 ### 验证方式
-- 运行 `python3 Tools/sync-rules.py` 与 `bash build.sh /tmp/MacOverseas-issue-20.app` 全量验证（含全部核心/Swift↔JS 一致性单测、Launchpad 三语 UI 单测、QwenBridge 零 `sudo` 单测及 Universal 2 构建验签）。
+- 运行 `node --check docs/engine.js docs/app.js`、`bash build.sh /tmp/MacOverseas-v1.3.1-verify.app`（25 项核心/520 组 Swift↔JS 校验 + 9 项 QwenBridge 实时环回 TLS 校验 + Launchpad 三语 UI/像素防截断校验 + Universal 2 验签）及 `bash Tools/package.sh /tmp/MacOverseas-v1.3.1-release` 产物打包与 SHA-256 核验全通过。
 
 ## [1.3.0] - 2026-12-18
 
